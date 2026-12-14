@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id);
 window.addEventListener('error',e=>{const m=$('fm');if(m&&!m.textContent){m.className='msg err';m.textContent='Ошибка на странице: '+(e.message||'неизвестная')+'. Открой сайт в Safari или Chrome'}});
 if(!window.IntersectionObserver)window.IntersectionObserver=class{constructor(cb){this.cb=cb}observe(t){this.cb([{isIntersecting:true,target:t}],this)}unobserve(){}disconnect(){}};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const BUILD='1797277414';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();let k='';try{k=sessionStorage.getItem('gt_up')||''}catch(e){}if(/^\d+$/.test(v)&&v!==BUILD&&k!==v&&location.search.indexOf('u='+v)<0){try{sessionStorage.setItem('gt_up',v)}catch(e){}location.replace(location.pathname+'?u='+v+location.hash)}}).catch(()=>{})}catch(e){}
+const BUILD='1797277606';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();let k='';try{k=sessionStorage.getItem('gt_up')||''}catch(e){}if(/^\d+$/.test(v)&&v!==BUILD&&k!==v&&location.search.indexOf('u='+v)<0){try{sessionStorage.setItem('gt_up',v)}catch(e){}location.replace(location.pathname+'?u='+v+location.hash)}}).catch(()=>{})}catch(e){}
 document.documentElement.classList.add('js');
 const reduce=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)').matches:false;
 const start=new Date('2026-12-27T19:00:00+05:00').getTime();
