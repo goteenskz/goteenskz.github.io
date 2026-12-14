@@ -64,6 +64,7 @@ p{margin:0 0 14px}
 .hwrap{position:relative}
 .slot{position:absolute;right:0;top:50%;margin-top:calc(clamp(130px,24vw,320px)/-2);width:clamp(130px,24vw,320px);aspect-ratio:1;z-index:2}
 @media(max-width:700px){.hero{padding-top:92px}.slot{top:-4px;margin-top:0;width:min(27vw,112px)}}
+@media(max-width:700px) and (min-height:640px){.slot{top:auto;right:auto;left:50%;bottom:calc(100% + 64px);width:min(50vw,30svh,220px);margin:0;transform:translateX(-50%)}}
 .pinned .pin{height:200vh;height:200svh}
 .pinned .hero{position:sticky;top:0;height:100vh;height:100svh;min-height:0}
 .hero.full{background:var(--r)}
