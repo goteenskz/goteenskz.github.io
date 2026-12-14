@@ -139,6 +139,8 @@ input:focus,select:focus{outline:0;border-bottom-color:var(--r);box-shadow:0 1px
 .who .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(40px,7vw,120px)}
 @media(max-width:860px){.who .in{grid-template-columns:minmax(0,1fr)}}
 .who .t p{font-size:18px;max-width:40ch;color:#444}
+.ct{margin-top:34px;border-top:1px solid var(--l);padding-top:26px}.ct .lbl{margin-bottom:12px}.ct a[href^="tel"]{white-space:nowrap;font-weight:500}
+.btn.gb{background:var(--gn)}.btn.gb:hover{background:#0a2c1f}
 details{border-bottom:1px solid var(--l);padding:20px 0}
 details:first-of-type{border-top:1px solid var(--k)}
 summary{font-family:var(--h);font-weight:500;font-size:clamp(19px,2vw,24px);letter-spacing:-.02em;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
@@ -333,14 +335,21 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
       <h2 style="margin-bottom:26px">Go Teens</h2>
       <p>Подростковое служение церкви «Дом молитв для всех народов» в Астане. Мы встречаемся постоянно: общаемся, дружим и вместе узнаём Иисуса.</p>
       <p>Понравится на Xmas Party, приходи и на обычные встречи.</p>
-      <a class="lnk" style="padding-left:0" href="https://www.instagram.com/goteenskz" target="_blank" rel="noopener">Instagram @goteenskz</a>
+      <div class="ct">
+        <span class="lbl">Связаться с нами</span>
+        <p>Санжар, лидер Go Teens: <a href="tel:+77073602666">+7 707 360 26 66</a></p>
+        <div class="row">
+          <a class="btn gb" href="https://wa.me/77073602666" target="_blank" rel="noopener">Написать в WhatsApp</a>
+          <a class="btn o" href="https://www.instagram.com/goteenskz" target="_blank" rel="noopener">Instagram @goteenskz</a>
+        </div>
+      </div>
     </div>
     <div class="rv">
       <span class="lbl">Вопросы</span>
       <details><summary>Можно прийти с другом?</summary><p>Да, и даже нужно. Вдвоём веселее.</p></details>
       <details><summary>Я не хожу в церковь. Мне можно?</summary><p>Конечно. Приходи как есть, мы рады всем подросткам.</p></details>
       <details><summary>Что надеть?</summary><p>Что угодно удобное и тёплое. Новогодний свитер приветствуется.</p></details>
-      <details><summary>Как с вами связаться?</summary><p>Пиши нам в Instagram @goteenskz.</p></details>
+      <details><summary>Как с вами связаться?</summary><p>Пиши нам в Instagram @goteenskz или Санжару, лидеру Go Teens, в WhatsApp: +7 707 360 26 66.</p></details>
     </div>
   </div>
 </section>
