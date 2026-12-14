@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Xmas Party Go Teens</title>
 <meta name="claude:search" content="Сайт-приглашение на рождественскую вечеринку для подростков Xmas Party от Go Teens: дата, адрес, особый гость, регистрация с билетом и кнопки позвать друга. Минималистичный чёрно-белый дизайн с красной звездой и красным курсивом.">
@@ -391,9 +391,12 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 const CFG={site:'https://goteenskz.github.io/',script:'https://script.google.com/macros/s/AKfycbwXDMZNtOSqDnRvuBYA8A2hzD4wOhaAL_mF0_hW0zrIeQug0oQK56w-UyrZ7sE2tWPiCw/exec'};const T0=Date.now();
 const TXT='Го со мной на Xmas Party от Go Teens! 27 декабря в 19:00, Брусиловского 16.';
 const $=id=>document.getElementById(id);
+window.addEventListener('error',e=>{const m=$('fm');if(m&&!m.textContent){m.className='msg err';m.textContent='Ошибка на странице: '+(e.message||'неизвестная')+'. Открой сайт в Safari или Chrome'}});
+if(!window.IntersectionObserver)window.IntersectionObserver=class{constructor(cb){this.cb=cb}observe(t){this.cb([{isIntersecting:true,target:t}],this)}unobserve(){}disconnect(){}};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const BUILD='1797275948';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();let k='';try{k=sessionStorage.getItem('gt_up')||''}catch(e){}if(/^\d+$/.test(v)&&v!==BUILD&&k!==v&&location.search.indexOf('u='+v)<0){try{sessionStorage.setItem('gt_up',v)}catch(e){}location.replace(location.pathname+'?u='+v+location.hash)}}).catch(()=>{})}catch(e){}
 document.documentElement.classList.add('js');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)').matches:false;
 const start=new Date('2026-12-27T19:00:00+05:00').getTime();
 const pl=(n,a,b,c)=>{const m=n%10,h=n%100;return n+' '+(m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c)};
 const w=(n,a,b,c)=>pl(n,a,b,c).split(' ')[1],z=n=>String(n).padStart(2,'0');
@@ -403,14 +406,14 @@ $('cD').textContent=z(d);$('cH').textContent=z(h);$('cM').textContent=z(m);$('cS
 $('lD').textContent=w(d,'день','дня','дней');$('lH').textContent=w(h,'час','часа','часов');$('lM').textContent=w(m,'минута','минуты','минут');$('lS').textContent=w(sc,'секунда','секунды','секунд')};
 tick();setInterval(tick,1000);
 document.querySelectorAll('#h1 .ln').forEach((ln,li)=>{const t=ln.textContent;ln.textContent='';ln.setAttribute('aria-hidden','true');[...t].forEach((c,i)=>{const sp=document.createElement('span');sp.className='ch';sp.textContent=c;sp.style.animationDelay=(.15+li*.25+i*.05)+'s';ln.appendChild(sp)})});
-{const sc=$('snow'),g=sc.getContext('2d'),hero=$('top');let fl=[],vis=true;
+try{const sc=$('snow'),g=sc.getContext('2d'),hero=$('top');if(!g)throw 0;let fl=[],vis=true;
 let lw=0;const rs=()=>{if(hero.clientWidth===lw&&fl.length){sc.height=hero.clientHeight*devicePixelRatio;return}lw=hero.clientWidth;sc.width=hero.clientWidth*devicePixelRatio;sc.height=hero.clientHeight*devicePixelRatio;const n=Math.round(hero.clientWidth/14);fl=Array.from({length:n},()=>({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.8,v:.0004+Math.random()*.0009,a:Math.random()*6,o:.25+Math.random()*.55}))};
 rs();addEventListener('resize',rs);new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(hero);
 const fall=()=>{if(vis&&!reduce){const W=sc.width,H=sc.height,k=devicePixelRatio;g.clearRect(0,0,W,H);for(const f of fl){f.y+=f.v;f.a+=.01;if(f.y>1.02){f.y=-.02;f.x=Math.random()}g.globalAlpha=f.o;g.fillStyle='#fff';g.beginPath();g.arc((f.x+Math.sin(f.a)*.01)*W,f.y*H,f.r*k,0,7);g.fill()}}requestAnimationFrame(fall)};
-if(!reduce)fall()}
+if(!reduce)fall()}catch(e){}
 const cv=$('fx'),cx=cv.getContext('2d');let parts=[],raf=0;
-const size=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio};size();addEventListener('resize',size);
-const burst=(x,y,n)=>{if(reduce)return;const cols=['#e3242b','#ffffff','#1f7a4d','#0e3b2a'];for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=3+Math.random()*8;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,r:Math.random()*3,vr:(Math.random()-.5)*.3,s:3+Math.random()*5,c:cols[i%4],life:0})}if(!raf)raf=requestAnimationFrame(loop)};
+const size=()=>{if(!cx)return;cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio};size();addEventListener('resize',size);
+const burst=(x,y,n)=>{if(reduce||!cx)return;const cols=['#e3242b','#ffffff','#1f7a4d','#0e3b2a'];for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=3+Math.random()*8;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,r:Math.random()*3,vr:(Math.random()-.5)*.3,s:3+Math.random()*5,c:cols[i%4],life:0})}if(!raf)raf=requestAnimationFrame(loop)};
 const loop=()=>{const k=devicePixelRatio;cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.life<200&&p.y<innerHeight+40);
 for(const p of parts){p.life++;p.vy+=.22;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x*k,p.y*k);cx.rotate(p.r);cx.fillStyle=p.c;const s=p.s*k;cx.beginPath();cx.moveTo(0,-s);cx.lineTo(s*.22,-s*.22);cx.lineTo(s,0);cx.lineTo(s*.22,s*.22);cx.lineTo(0,s);cx.lineTo(-s*.22,s*.22);cx.lineTo(-s,0);cx.lineTo(-s*.22,-s*.22);cx.fill();cx.restore()}
 raf=parts.length?requestAnimationFrame(loop):0};
@@ -441,7 +444,7 @@ const LT="A-Za-zА-Яа-яЁёӘәҒғҚқҢңӨөҰұҮүҺһІіЇїЄєҐґ",
 const nm=v=>{v=v.trim().replace(/\s+/g,' ').replace(/[’`]/g,"'");if(v===v.toLowerCase()||v.slice(1)===v.slice(1).toUpperCase())v=v.toLowerCase();return v.replace(/(^|[-'])(\S)/g,(m,a,b)=>a+b.toUpperCase())};
 const chk=(v,w,acc)=>!v?'впиши '+acc:/\s/.test(v)?w+' одним словом'+(w==='имя'?', фамилию впиши в соседнее поле':''):/\d/.test(v)?w+' без цифр':!reW.test(v)?w+' только буквами':v.replace(/[-']/g,'').length<2?w+' от 2 букв':v.length>30?w+' до 30 символов':'';
 ['fn','fl'].forEach(id=>$(id).addEventListener('blur',()=>{const el=$(id);if(el.value.trim())el.value=nm(el.value)}));
-$('f').addEventListener('submit',async e=>{e.preventDefault();const m=$('fm');
+$('f').addEventListener('submit',async e=>{e.preventDefault();const m=$('fm');try{
 $('fn').value=$('fn').value.trim()?nm($('fn').value):'';$('fl').value=$('fl').value.trim()?nm($('fl').value):'';
 const name=$('fn').value,surname=$('fl').value,age=sel.value,phone=ph.value.trim(),instagram=$('fi').value.trim(),friend=$('ff').value.trim();
 const bad=[];const e1=chk(name,'имя','имя'),e2=chk(surname,'фамилия','фамилию');if(e1)bad.push(['fn',e1]);if(e2)bad.push(['fl',e2]);if(!age)bad.push(['fa','выбери возраст']);if(!phoneOk())bad.push(['fp','впиши телефон полностью']);
@@ -456,11 +459,11 @@ const done=()=>{store.set('gt_reg',name);showTicket(name);const r=$('tk').getBou
 const fail=t=>{m.className='msg err';m.textContent=t;$('fs').disabled=false};
 let res=null;
 try{res=await send('cors')}catch(err){if(err.name==='AbortError'){fail('Сервер долго не отвечает. Попробуй ещё раз через минуту');return}
- try{await new Promise(r=>setTimeout(r,800));await send('no-cors');done()}catch(e2){fail('Не получилось отправить. Проверь интернет и попробуй ещё раз')}return}
+ try{await new Promise(r=>setTimeout(r,800));await send('no-cors');done()}catch(e2){fail('Не получилось отправить. Проверь интернет или открой сайт в Safari или Chrome')}return}
 let j=null;try{j=await res.json()}catch(e){}
 if(j&&j.ok===false){fail(j.error||'Не получилось отправить. Попробуй ещё раз');return}
 if(!res.ok&&!j){fail('Не получилось отправить. Попробуй ещё раз');return}
-done()});
+done()}catch(err){m.className='msg err';m.textContent='Не получилось отправить ('+(err&&err.message||err)+'). Открой сайт в Safari или Chrome и попробуй ещё раз';$('fs').disabled=false}});
 }
 </script>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
