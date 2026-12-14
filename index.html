@@ -24,7 +24,7 @@
 @font-face{font-family:'H';src:url(fonts/eua-head-medium.woff2) format('woff2');font-weight:500;font-display:swap}
 @font-face{font-family:'T';src:url(fonts/eua-regular.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'T';src:url(fonts/eua-medium.woff2) format('woff2');font-weight:500 700;font-display:swap}
-:root{color-scheme:light;--k:#0d0d0d;--w:#fff;--r:#e3242b;--g:#6b6b6b;--l:#e6e6e6;--h:'H','Helvetica Neue',Arial,sans-serif;--it:'Cormorant',Georgia,serif}
+:root{color-scheme:light;--k:#0d0d0d;--w:#fff;--r:#e3242b;--gn:#0e3b2a;--g:#6b6b6b;--l:#e6e6e6;--h:'H','Helvetica Neue',Arial,sans-serif;--it:'Cormorant',Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;overflow-x:hidden;overscroll-behavior-x:none}
@@ -38,6 +38,8 @@ p{margin:0 0 14px}
 .in{max-width:1160px;margin:0 auto}
 .dark{background:var(--k);color:var(--w)}
 .red{background:var(--r);color:var(--w)}
+.gn{background:var(--gn);color:var(--w)}
+.gn .lbl{color:#a8c7b6}.gn .it{color:#ff6b6b}.gn :focus-visible{outline-color:#fff}
 .lbl{font-size:15px;color:var(--g);margin-bottom:28px;display:block}
 .dark .lbl{color:#8a8a8a}.red .lbl{color:#fff}
 .red :focus-visible{outline-color:#fff}
@@ -98,7 +100,7 @@ p{margin:0 0 14px}
 /* guest */
 .guest .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:center}
 @media(max-width:860px){.guest .in{grid-template-columns:minmax(0,1fr)}}
-.guest p{font-size:19px;max-width:38ch;color:#bdbdbd}
+.guest p{font-size:19px;max-width:38ch;color:#cfdcd5}
 .sil svg{display:block;width:100%;max-width:440px;height:auto;margin:0 auto}
 .sil text{animation:pl 3s ease-in-out infinite}
 @keyframes pl{50%{opacity:.4}}
@@ -253,7 +255,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
   </div>
 </section>
 
-<section class="band dark guest">
+<section class="band gn guest">
   <div class="in">
     <div class="rv">
       <span class="lbl">Секрет</span>
@@ -343,11 +345,11 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
   </div>
 </section>
 
-<section class="band dark share" id="friend">
+<section class="band gn share" id="friend">
   <div class="in">
     <div class="rv">
       <h2><span class="mask"><span>Вдвоём <span class="it">веселее</span></span></span></h2>
-      <p style="font-size:18px;color:#bdbdbd;margin:24px 0 30px;max-width:38ch">Отправь приглашение другу или дай отсканировать QR с твоего экрана.</p>
+      <p style="font-size:18px;color:#cfdcd5;margin:24px 0 30px;max-width:38ch">Отправь приглашение другу или дай отсканировать QR с твоего экрана.</p>
       <div class="row">
         <a class="btn" id="wa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a>
         <a class="btn o" id="tg" href="https://t.me/share/url" target="_blank" rel="noopener">Telegram</a>
@@ -387,7 +389,7 @@ const fall=()=>{if(vis&&!reduce){const W=sc.width,H=sc.height,k=devicePixelRatio
 if(!reduce)fall()}
 const cv=$('fx'),cx=cv.getContext('2d');let parts=[],raf=0;
 const size=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio};size();addEventListener('resize',size);
-const burst=(x,y,n)=>{if(reduce)return;const cols=['#e3242b','#ffffff','#e3242b','#0d0d0d'];for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=3+Math.random()*8;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,r:Math.random()*3,vr:(Math.random()-.5)*.3,s:3+Math.random()*5,c:cols[i%4],life:0})}if(!raf)raf=requestAnimationFrame(loop)};
+const burst=(x,y,n)=>{if(reduce)return;const cols=['#e3242b','#ffffff','#1f7a4d','#0e3b2a'];for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=3+Math.random()*8;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,r:Math.random()*3,vr:(Math.random()-.5)*.3,s:3+Math.random()*5,c:cols[i%4],life:0})}if(!raf)raf=requestAnimationFrame(loop)};
 const loop=()=>{const k=devicePixelRatio;cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.life<200&&p.y<innerHeight+40);
 for(const p of parts){p.life++;p.vy+=.22;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x*k,p.y*k);cx.rotate(p.r);cx.fillStyle=p.c;const s=p.s*k;cx.beginPath();cx.moveTo(0,-s);cx.lineTo(s*.22,-s*.22);cx.lineTo(s,0);cx.lineTo(s*.22,s*.22);cx.lineTo(0,s);cx.lineTo(-s*.22,s*.22);cx.lineTo(-s,0);cx.lineTo(-s*.22,-s*.22);cx.fill();cx.restore()}
 raf=parts.length?requestAnimationFrame(loop):0};
