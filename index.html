@@ -73,7 +73,7 @@ p{margin:0 0 14px}
 @keyframes pulse{0%,100%{transform:scale(1)}30%{transform:scale(1.07)}45%{transform:scale(.98)}60%{transform:scale(1.03)}}
 
 
-@keyframes rot{to{transform:rotate(360deg)}}
+@keyframes rot{to{transform:rotate(360deg)}}.star{animation:rot 24s linear infinite}
 .star.spin svg{animation:none;transform:rotate(360deg) scale(1.12);transition:transform .7s cubic-bezier(.2,1.4,.4,1)}
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #333;margin-top:clamp(36px,5vw,60px)}
 .facts div{padding:18px 16px 0 0}
@@ -386,7 +386,7 @@ a.fq{color:inherit;text-decoration:underline;text-decoration-color:#e3262f;text-
 <div class="stick" id="stick" aria-hidden="true"><span>27.12 · 19:00</span><a class="btn" href="#reg" tabindex="-1">Я приду →</a></div>
 
 <script src="vendor/imask.min.js"></script>
-<script src="app.js?v=1797319303"></script>
+<script src="app.js?v=1797319371"></script>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
