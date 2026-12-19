@@ -1,14 +1,14 @@
 {
 const CFG={site:'https://goteenskz.github.io/',script:'https://script.google.com/macros/s/AKfycbwXDMZNtOSqDnRvuBYA8A2hzD4wOhaAL_mF0_hW0zrIeQug0oQK56w-UyrZ7sE2tWPiCw/exec'};const T0=Date.now();
-const TXT='Го со мной на Xmas Party от Go Teens! 27 декабря в 19:00, Брусиловского 16.';
+const TXT='Го со мной на Xmas Party от Go Teens! 9 января в 19:00, Брусиловского 16.';
 const $=id=>document.getElementById(id);
 window.addEventListener('error',e=>{const m=$('fm');if(m&&!m.textContent){m.className='msg err';m.textContent='Ошибка на странице: '+(e.message||'неизвестная')+'. Открой сайт в Safari или Chrome'}});
 if(!window.IntersectionObserver)window.IntersectionObserver=class{constructor(cb){this.cb=cb}observe(t){this.cb([{isIntersecting:true,target:t}],this)}unobserve(){}disconnect(){}};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const BUILD='1797353040';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();let k='';try{k=sessionStorage.getItem('gt_up')||''}catch(e){}if(/^\d+$/.test(v)&&v!==BUILD&&k!==v&&location.search.indexOf('u='+v)<0){try{sessionStorage.setItem('gt_up',v)}catch(e){}location.replace(location.pathname+'?u='+v+location.hash)}}).catch(()=>{})}catch(e){}
+const BUILD='1797659258';try{fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();let k='';try{k=sessionStorage.getItem('gt_up')||''}catch(e){}if(/^\d+$/.test(v)&&v!==BUILD&&k!==v&&location.search.indexOf('u='+v)<0){try{sessionStorage.setItem('gt_up',v)}catch(e){}location.replace(location.pathname+'?u='+v+location.hash)}}).catch(()=>{})}catch(e){}
 document.documentElement.classList.add('js');
 const reduce=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)').matches:false;
-const start=new Date('2026-12-27T19:00:00+05:00').getTime();
+const start=new Date('2027-01-09T19:00:00+05:00').getTime();
 const pl=(n,a,b,c)=>{const m=n%10,h=n%100;return n+' '+(m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c)};
 const w=(n,a,b,c)=>pl(n,a,b,c).split(' ')[1],z=n=>String(n).padStart(2,'0');
 const tick=()=>{const ms=start-Date.now();if(ms<=0){$('cdw').hidden=true;$('cd').hidden=false;$('cd').textContent=ms>-4*36e5?'Вечеринка уже идёт':'Спасибо, что были с нами';return}
