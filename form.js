@@ -8,7 +8,7 @@ const $ = id => document.getElementById(id);
 const store = { get(k) { try { return localStorage.getItem(k) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch (e) {} } };
 
 // если браузер показал старую копию сайта, перезагружаем на свежую
-const BUILD = '1797968348';
+const BUILD = '1797968928';
 try {
   fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(v => {
     v = v.trim(); let k = ''; try { k = sessionStorage.getItem('gt_up') || '' } catch (e) {}

@@ -27,7 +27,10 @@
 @font-face{font-family:'T';src:url(fonts/eua-medium.woff2) format('woff2');font-weight:500 700;font-display:swap}
 :root{color-scheme:dark;--bg:#06231a;--pine:#0e3b2a;--snow:#f4efe4;--mute:#b9c9bf;--gold:#e2b85c;--gold2:#f6dc9a;--red:#e3242b;
   --h:'H','Helvetica Neue',Arial,sans-serif;--t:'T','Helvetica Neue',Arial,sans-serif;--c:'Cormorant',Georgia,serif;
-  --gut:max(5vw,18px,env(safe-area-inset-left,0px))}
+  --gut:max(5vw,18px,env(safe-area-inset-left,0px));
+  /* справа оставляем полосу под «Листай вниз», чтобы она не закрывала текст */
+  --rr:max(var(--gut),64px,env(safe-area-inset-right,0px))}
+@media (max-width:760px){:root{--rr:max(46px,env(safe-area-inset-right,0px))}}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg);scroll-padding-top:72px}
@@ -77,7 +80,7 @@ header::before{content:"";position:absolute;inset:0 0 -24px;z-index:-1;backgroun
 .btn.red{background:var(--red);color:#fff}.btn.red:hover{background:#ff3a40}
 
 main{position:relative;z-index:3}
-section{position:relative;padding-left:var(--gut);padding-right:var(--gut)}
+section{position:relative;padding-left:var(--gut);padding-right:var(--rr)}
 .it{font-family:var(--c);font-style:italic;font-weight:600;letter-spacing:0}
 
 /* первый экран */
@@ -107,7 +110,7 @@ h1 .ch{display:inline-block}
 /* что будет: лента */
 #what{padding:0;overflow:hidden}
 .what-in{min-height:100svh;display:grid;grid-template-rows:auto 1fr;align-content:center;padding:110px 0 7vh}
-.what-in h2{margin:0 0 clamp(22px,3.5vh,36px);padding:0 var(--gut);font:700 clamp(40px,7vw,96px)/.95 var(--h);letter-spacing:-.045em}
+.what-in h2{margin:0 0 clamp(22px,3.5vh,36px);padding:0 var(--rr) 0 var(--gut);font:700 clamp(40px,7vw,96px)/.95 var(--h);letter-spacing:-.045em}
 .track{display:flex;gap:clamp(14px,2vw,28px);padding:0 var(--gut);width:max-content}
 .card{position:relative;width:min(78vw,430px);min-height:min(62svh,500px);padding:clamp(22px,2.6vw,34px);border-radius:28px;display:grid;align-content:space-between;gap:28px;
   background:linear-gradient(160deg,rgba(20,72,52,.78),rgba(6,35,26,.86));box-shadow:inset 0 0 0 1px rgba(226,184,92,.28),0 30px 60px -30px rgba(0,0,0,.6);overflow:hidden}
@@ -123,7 +126,7 @@ h1 .ch{display:inline-block}
 #count .it{font-size:clamp(30px,4vw,56px);color:var(--gold2);line-height:1}
 .clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2.4vw,36px);width:min(100%,1100px)}
 .clock div{display:grid;gap:10px}
-.clock b{font:700 clamp(54px,11vw,170px)/.9 var(--h);letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:var(--snow)}
+.clock b{font:700 clamp(38px,12vw,170px)/.9 var(--h);letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:var(--snow)}
 .clock span{font:500 clamp(13px,1.2vw,16px)/1.2 var(--h);color:var(--mute)}
 #count p{margin:1vh 0 0;max-width:30em;font-size:17px;line-height:1.5;color:#dfe7e1}
 
@@ -137,7 +140,7 @@ h1 .ch{display:inline-block}
 
 /* подарок */
 #gift{height:220svh;padding:0}
-.gift-in{position:sticky;top:0;height:100svh;display:grid;align-content:end;justify-items:center;text-align:center;padding:0 var(--gut) max(7vh,env(safe-area-inset-bottom,0px))}
+.gift-in{position:sticky;top:0;height:100svh;display:grid;align-content:end;justify-items:center;text-align:center;padding:0 var(--rr) max(7vh,env(safe-area-inset-bottom,0px)) var(--gut)}
 .gift-in h2{margin:0;font:700 clamp(40px,6.2vw,96px)/.95 var(--h);letter-spacing:-.045em}
 .gift-in p{margin:18px 0 28px;max-width:28em;font-size:17px;line-height:1.5;color:#dfe7e1}
 .gift-in::before{content:"";position:absolute;inset:auto 0 0;height:58%;background:linear-gradient(transparent,rgba(3,18,12,.88) 62%);pointer-events:none}
@@ -203,14 +206,14 @@ button.btn{border:0;cursor:pointer}
 /* читаемость текста поверх 3D: мягкая тень и затемнение под текстом */
 #story,#count,#where{text-shadow:0 2px 20px rgba(2,14,9,.55)}
 #story::before,#count::before,#where::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 50% 55%,rgba(3,18,12,.55),transparent 75%)}
-/* «листай вниз»: надпись и тонкая стеклянная стрелка, без рамки */
-.down{position:fixed;right:var(--gut);bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:30;display:grid;justify-items:center;gap:4px;padding:6px 4px;border:0;background:none;color:rgba(244,239,228,.78);font:500 13px/1 var(--h);letter-spacing:.01em;cursor:pointer;text-shadow:0 1px 10px rgba(2,14,9,.7);transition:opacity .4s,visibility .4s;-webkit-tap-highlight-color:transparent}
-.down svg{width:22px;height:40px;overflow:visible;animation:push 2s cubic-bezier(.45,0,.25,1) infinite}
+/* «Листай вниз»: вертикальная надпись и стеклянная стрелка под ней, в свободной полосе справа */
+.down{position:fixed;right:calc((var(--rr) - 30px)/2);bottom:max(22px,env(safe-area-inset-bottom,0px));z-index:30;width:30px;display:flex;flex-direction:column;align-items:center;gap:12px;padding:4px 0;border:0;background:none;color:rgba(244,239,228,.9);font:400 14px/1 var(--t);letter-spacing:.03em;cursor:pointer;text-shadow:0 0 12px rgba(255,255,255,.35),0 1px 8px rgba(2,14,9,.8);transition:opacity .5s,visibility .5s;-webkit-tap-highlight-color:transparent}
+.down span{writing-mode:vertical-rl;white-space:nowrap}
+.down svg{width:30px;height:46px;overflow:visible;animation:push 3.6s cubic-bezier(.45,0,.35,1) infinite}
 .down.hide{opacity:0;visibility:hidden}
 .down:focus-visible{outline:2px solid var(--gold2);outline-offset:4px;border-radius:8px}
-@keyframes push{0%{transform:translateY(-4px);opacity:.35}45%{opacity:1}70%{transform:translateY(7px);opacity:1}100%{transform:translateY(10px);opacity:0}}
+@keyframes push{0%,100%{transform:translateY(-3px);opacity:.7}50%{transform:translateY(7px);opacity:1}}
 @media (prefers-reduced-motion:reduce){.down svg{animation:none}}
-@media (min-width:761px){.down{right:auto;left:50%;transform:translateX(-50%)}}
 @media (max-width:760px){
   .reg-in,.fr-in{grid-template-columns:minmax(0,1fr)}
   .pair{grid-template-columns:minmax(0,1fr)}
@@ -384,17 +387,17 @@ button.btn{border:0;cursor:pointer}
   </section>
 </main>
 
-<button class="down" id="down" type="button" aria-label="Листай вниз"><span aria-hidden="true">листай вниз</span><svg viewBox="0 0 22 40" fill="none" aria-hidden="true"><defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset=".55" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#f6dc9a" stop-opacity=".95"/></linearGradient></defs><path d="M11 2v33M3 27l8 9 8-9" stroke="#02100a" stroke-opacity=".35" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 2v33M3 27l8 9 8-9" stroke="#fff" stroke-opacity=".18" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M11 2v33M3 27l8 9 8-9" stroke="url(#dg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button class="down" id="down" type="button" aria-label="Листай вниз"><span aria-hidden="true">Листай вниз</span><svg viewBox="0 0 30 46" fill="none" aria-hidden="true"><defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".75"/></linearGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M15 3v38M4 30l11 12 11-12" stroke="#fff" stroke-opacity=".08" stroke-width="13"/><path d="M15 3v38M4 30l11 12 11-12" stroke="#fff" stroke-opacity=".9" stroke-width="6.4"/><path d="M15 3v38M4 30l11 12 11-12" stroke="#8f9a96" stroke-opacity=".85" stroke-width="4"/><path d="M15 3v38M4 30l11 12 11-12" stroke="url(#dg)" stroke-width="4"/></g></svg></button>
 <footer>
   <p>Go Teens · подростковое служение церкви «Дом молитв для всех народов». Организатор: <a href="https://2gis.kz/astana/search/%D0%91%D1%80%D1%83%D1%81%D0%B8%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2016" target="_blank" rel="noopener">Церковь евангельских христиан баптистов, Астана, Брусиловского 16</a> · <a href="https://www.instagram.com/goteenskz" target="_blank" rel="noopener">Instagram @goteenskz</a></p>
-  <p><a href="privacy.html">Политика конфиденциальности</a> · 3D: Blender и Three.js · Шрифт e-Ukraine: Fedoriv, CC BY 4.0 · версия 9</p>
+  <p><a href="privacy.html">Политика конфиденциальности</a> · 3D: Blender и Three.js · Шрифт e-Ukraine: Fedoriv, CC BY 4.0 · версия 10</p>
 </footer>
 
 <script src="vendor/imask.min.js"></script>
-<script src="form.js?v=9"></script>
+<script src="form.js?v=10"></script>
 <script src="lib/gsap.min.js"></script>
 <script src="lib/ScrollTrigger.min.js"></script>
 <script type="importmap">{"imports":{"three":"./lib/three.min.js"}}</script>
-<script type="module" src="app.js?v=9"></script>
+<script type="module" src="app.js?v=10"></script>
 </body>
 </html>
