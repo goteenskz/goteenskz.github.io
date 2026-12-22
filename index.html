@@ -198,7 +198,18 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
 .js .rv.vis{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.hero h1 .ch,.hero .it,.facts,.cta,.cdw{opacity:1;transform:none}.mask>span{transform:none}html{scroll-behavior:auto}}
-a.fq{color:inherit;text-decoration:underline;text-decoration-color:#e3262f;text-decoration-thickness:2px;text-underline-offset:3px}a.fq:hover{color:#fff}</style>
+a.fq{color:inherit;text-decoration:underline;text-decoration-color:#e3262f;text-decoration-thickness:2px;text-underline-offset:3px}a.fq:hover{color:#fff}.cb{display:flex!important;gap:12px;align-items:flex-start;font-size:15px;line-height:1.45;cursor:pointer;margin:2px 0 0}
+.cb input{appearance:none;-webkit-appearance:none;flex:0 0 22px;width:22px;height:22px;margin:1px 0 0;border:1.5px solid currentColor;border-radius:0;display:grid;place-content:center;cursor:pointer;background:transparent}
+.cb input::before{content:"";width:12px;height:12px;background:var(--r);transform:scale(0);transition:transform .15s}
+.cb input:checked{border-color:var(--r)}.cb input:checked::before{transform:scale(1)}
+.cb input:focus-visible{outline:2px solid var(--r);outline-offset:2px}
+.cb input[aria-invalid=true]{border-color:var(--r);box-shadow:0 0 0 3px rgb(227 36 43/.25)}
+.fnote{font-size:13px;line-height:1.5;margin-top:-6px!important}.fnote a{color:inherit;text-decoration-color:var(--r);text-underline-offset:3px}
+footer a{color:inherit;text-decoration-color:var(--r);text-underline-offset:3px}footer a:hover{color:#fff}
+.lk{all:unset;cursor:pointer;text-decoration:underline;text-decoration-color:var(--r);text-underline-offset:3px;font:inherit}.lk:hover{color:var(--r)}.lk:focus-visible{outline:2px solid var(--r);outline-offset:2px}
+.lk::after{content:" ▾";font-size:.8em;color:var(--r)}.lk[aria-expanded=true]::after{content:" ▴"}
+.terms{font-size:13px;line-height:1.5;color:var(--g);border-left:2px solid var(--r);padding:2px 0 2px 14px;margin:-4px 0 0 34px}.terms p{margin:0 0 8px}.terms p:last-child{margin:0}.terms a{color:inherit;text-decoration-color:var(--r);text-underline-offset:3px}
+</style>
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -301,11 +312,18 @@ a.fq{color:inherit;text-decoration:underline;text-decoration-color:#e3262f;text-
         </div>
         <label for="fi">Instagram, если есть<input id="fi" name="instagram" maxlength="40" autocomplete="off" placeholder="@nick, необязательно"></label>
         <label for="ff">С кем придёшь, если не один<input id="ff" name="friend" maxlength="80" placeholder="Необязательно"></label>
-        <p class="note" style="margin-top:-12px"><i class="req" aria-hidden="true">*</i> обязательные поля. Телефон видят только организаторы Go Teens и используют, чтобы связаться по этой вечеринке</p>
+        <label class="cb" for="fc"><input type="checkbox" id="fc" name="consent" value="1" required aria-describedby="fm"><span>Я и мой родитель согласны с <button type="button" class="lk" id="fct" aria-expanded="false" aria-controls="fcx">условиями обработки данных</button> <i class="req" aria-hidden="true">*</i></span></label>
+        <div class="terms" id="fcx" hidden>
+          <p>Данные из формы собирает Церковь евангельских христиан баптистов (служение Go Teens), БИН 920740001193, Астана, ул. Брусиловского, 16.</p>
+          <p>Их видят только организаторы Go Teens: чтобы знать, сколько нас будет, и связаться по этой вечеринке. Мы не используем их для рекламы и никому не передаём.</p>
+          <p>Заявки хранятся в закрытой Google Таблице (серверы Google за пределами Казахстана) и удаляются 15 января 2027 года.</p>
+          <p>Если тебе нет 18, родитель или законный представитель должен знать о регистрации и согласиться. Удалить данные или отозвать согласие можно, написав в Instagram @goteenskz.</p>
+          <p><a href="privacy.html">Полная политика конфиденциальности →</a></p>
+        </div>
+        <p class="note fnote"><i class="req" aria-hidden="true">*</i> обязательные поля</p>
         <div class="hp" aria-hidden="true"><label>Сайт<input id="fw" name="website" tabindex="-1" autocomplete="off"></label></div>
         <div><button class="btn" type="submit" id="fs">Получить билет <span aria-hidden="true">→</span></button></div>
         <p class="msg" id="fm" role="status"></p>
-        <p class="note">Твои данные видят только организаторы Go Teens: чтобы знать, сколько нас будет, и напомнить о вечеринке.</p>
       </form>
       <div role="status" aria-live="polite"><div class="ticket" id="tk">
         <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0l7 38 38-6-31 18 31 18-38-6-7 38-7-38-38 6 31-18L5 32l38 6z" fill="#e3242b"/></svg>
@@ -379,11 +397,11 @@ a.fq{color:inherit;text-decoration:underline;text-decoration-color:#e3262f;text-
   </div>
 </section>
 
-<footer><div class="in"><span>Go Teens · церковь «Дом молитв для всех народов», Астана</span><span>Шрифт e-Ukraine: Fedoriv, CC BY 4.0</span></div></footer>
+<footer><div class="in"><span>Go Teens · <a href="https://2gis.kz/astana/search/%D0%91%D1%80%D1%83%D1%81%D0%B8%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2016" target="_blank" rel="noopener">Церковь евангельских христиан баптистов «Дом молитв для всех народов», Астана, Брусиловского 16</a></span><a href="privacy.html">Политика конфиденциальности</a><span>Шрифт e-Ukraine: Fedoriv, CC BY 4.0</span></div></footer>
 <div class="stick" id="stick" aria-hidden="true"><span>9.01 · 17:00</span><a class="btn" href="#reg" tabindex="-1">Я приду →</a></div>
 
 <script src="vendor/imask.min.js"></script>
-<script src="app.js?v=1797942170"></script>
+<script src="app.js?v=1797942614"></script>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
