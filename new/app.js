@@ -10,6 +10,8 @@ const mobile = matchMedia('(max-width: 820px), (pointer: coarse)').matches;
 const $ = s => document.querySelector(s);
 // облегчённый режим для телефонов: меньше частиц, проще материалы, без закреплённой ленты
 const lite = mobile;
+// дешёвые Android: мало памяти или ядер. Для них ещё легче: 30 кадров, меньше объектов, без сглаживания
+const low = lite && /Android/i.test(navigator.userAgent) && ((navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 6);
 if (lite) document.documentElement.classList.add('lite');
 gsap.config({ force3D: true }); ST.config({ ignoreMobileResize: true });
 
@@ -63,7 +65,7 @@ q.innerHTML = q.textContent.split(' ').map(w => `<span class="w">${w}</span>`).j
 const canvas = $('#gl');
 let renderer;
 try {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: !low, powerPreference: 'high-performance' });
 } catch (e) { document.documentElement.classList.add('fallback'); }
 
 const BG = new THREE.Color('#06231a');
@@ -157,7 +159,7 @@ function build(M) {
   const moon = new THREE.DirectionalLight('#bcd9ff', 1.1); moon.position.set(-6, 12, 4); scene.add(moon);
 
   // земля: снежные холмы
-  const gGeo = new THREE.PlaneGeometry(140, 140, lite ? 40 : 90, lite ? 40 : 90); gGeo.rotateX(-Math.PI / 2);
+  const gGeo = new THREE.PlaneGeometry(140, 140, low ? 24 : lite ? 40 : 90, low ? 24 : lite ? 40 : 90); gGeo.rotateX(-Math.PI / 2);
   const gp = gGeo.attributes.position;
   for (let i = 0; i < gp.count; i++) {
     const x = gp.getX(i), z = gp.getZ(i);
@@ -171,7 +173,7 @@ function build(M) {
   const treeMat = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true });
   const spots = [];
   const ok = (x, z) => { if (Math.abs(x) < 2.4 && z > -27 && z < 11) return false; if (Math.abs(x) < 4.2 && z > 3) return false; if (Math.hypot(x, z + 24) < 4.6) return false; return spots.every(([a, b, r]) => Math.hypot(a - x, b - z) > r * 1.25); };
-  let tries = 0; const want = lite ? 46 : 120;
+  let tries = 0; const want = low ? 28 : lite ? 46 : 120;
   while (spots.length < want && tries++ < 6000) {
     const x = (Math.random() - .5) * 46, z = 14 - Math.random() * 62, s = 0.7 + Math.random() * 1.1;
     if (ok(x, z)) spots.push([x, z, s]);
@@ -209,6 +211,7 @@ function build(M) {
   const tints = [['#c4141d', '#e2b85c'], ['#d9a640', '#fff0c8'], ['#0f4a35', '#e2b85c'], ['#c4141d', '#e2b85c'], ['#e9e3d4', '#c4141d'], ['#d9a640', '#c4141d'], ['#c4141d', '#e2b85c']];
   const where = [[-1.6, 3.9, 2.2], [2.3, 1.7, 1.2], [1.3, 3.4, -4.5], [-1.9, 2.3, -7.5], [1.7, 2.6, -11.5], [-1.4, 3.2, -15], [-2.6, 3.1, -20.5]];
   where.forEach((p, i) => {
+    if (low && i % 2) return;
     const b = ballSrc.clone(true);
     const [c1, c2] = tints[i];
     b.traverse(o => {
@@ -231,7 +234,7 @@ function build(M) {
       ? phys({ color: '#d21a22', roughness: 0.32, sheen: 1, sheenColor: new THREE.Color('#ff8a7a'), envMap: envTex, envMapIntensity: .7 })
       : new THREE.MeshStandardMaterial({ color: '#0f4a35', roughness: 0.5, metalness: 0.1, envMap: envTex, envMapIntensity: .6 });
   });
-  giftLid = g.getObjectByName('giftLid');
+  giftLid = g.getObjectByName('giftLid'); giftLid.userData.y = giftLid.position.y;
   gift.add(g); gift.scale.setScalar(1.25); gift.position.set(0, 0, -24); gift.rotation.y = -0.35;
   giftLight = new THREE.PointLight('#ffcf80', 0, 5, 1.5); giftLight.position.set(0, 0.7, 0); gift.add(giftLight);
   giftGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotTex, color: '#ffd58a', blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0 }));
@@ -240,7 +243,7 @@ function build(M) {
 
   // небо: мерцающие звёзды
   {
-    const n = lite ? 220 : 500, pos = new Float32Array(n * 3);
+    const n = low ? 120 : lite ? 220 : 500, pos = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, e = 0.15 + Math.random() * 1.2, r = 80; pos.set([Math.cos(a) * Math.cos(e) * r, Math.sin(e) * r * 0.6 + 6, Math.sin(a) * Math.cos(e) * r - 20], i * 3); }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     sky = new THREE.Points(geo, new THREE.PointsMaterial({ map: dotTex, size: 0.9, color: '#fff2cf', transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending }));
@@ -249,7 +252,7 @@ function build(M) {
 
   // снег: падает в шейдере, без нагрузки на процессор
   {
-    const n = lite ? 320 : 2200, pos = new Float32Array(n * 3), rnd = new Float32Array(n);
+    const n = low ? 140 : lite ? 320 : 2200, pos = new Float32Array(n * 3), rnd = new Float32Array(n);
     for (let i = 0; i < n; i++) { pos.set([(Math.random() - .5) * 30, Math.random() * 12, 12 - Math.random() * 46], i * 3); rnd[i] = Math.random(); }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('r', new THREE.BufferAttribute(rnd, 1));
     snow = new THREE.Points(geo, new THREE.ShaderMaterial({
@@ -272,8 +275,8 @@ const plan = [
   { id: 'what',  cam: V(-.6, 1.5, -2.5), look: V(0, 2.5, -14), star: V(1.9, 4.3, -15),  s: 1.0, open: 0 },
   { id: 'count', cam: V(.3, 1.8, -8.5), look: V(0, 4.0, -17),  star: V(0, 4.6, -16.5), s: 1.5, open: 0 },
   { id: 'where', cam: V(2.6, 2.5, -16), look: V(-.2, 1.0, -24), star: V(-.4, 3.5, -24), s: .9, open: 0 },
-  { id: 'gift',  cam: V(0, 2.2, -19.4), look: V(0, -0.5, -24),  star: V(0, 3.0, -24),   s: .75, open: 0 },
-  { id: 'end',   cam: V(0, 2.8, -20.4), look: V(0, 0.05, -24), star: V(0, 2.5, -24),   s: .55, open: 1 },
+  { id: 'gift',  cam: V(0, 2.5, -18.2), look: V(0, 0.75, -24),  star: V(0, 3.6, -24.4), s: .7, open: 0 },
+  { id: 'end',   cam: V(0, 2.55, -18.5), look: V(0, 0.95, -24), star: V(0, 2.75, -24.1), s: .55, open: 1 },
 ];
 function measure() {
   const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
@@ -296,14 +299,20 @@ function sample(p, out) {
 }
 const target = { cam: V(0, 0, 0), look: V(0, 0, 0), star: V(0, 0, 0), s: 1, open: 0 };
 
-const dprMax = Math.min(devicePixelRatio, lite ? 1.5 : 2);
-let dpr = Math.min(devicePixelRatio, lite ? 1.2 : 2);
-function resize() {
+let dpr = Math.min(devicePixelRatio, low ? 1 : lite ? 1.35 : 2);
+const frameMs = low ? 31 : 15; // 30 или 60 кадров в секунду
+// холст по размеру «большого» экрана (100lvh): когда Safari прячет и показывает адресную строку,
+// размер не меняется, буфер не очищается, и чёрной вспышки нет
+let cw = 0, ch = 0;
+function resize(force) {
   if (!renderer) return;
-  const w = innerWidth, h = innerHeight;
+  const w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight;
+  if (!force && w === cw && h === ch) return;
+  cw = w; ch = h;
   renderer.setPixelRatio(dpr);
   renderer.setSize(w, h, false);
   camera.aspect = w / h; camera.fov = w / h < 0.8 ? 60 : w / h < 1.2 ? 50 : 42; camera.updateProjectionMatrix();
+  if (star && keys.length) frame(); // сразу рисуем кадр, чтобы очищенный буфер не успел показаться
   // на широком экране звезда справа от заголовка, на телефоне по центру
   const wide = w / h > 1.1;
   plan[0].star.set(wide ? 3.3 : 0, wide ? 3.2 : 2.9, 0); plan[0].look.set(wide ? 0.9 : 0, 2.7, 0);
@@ -330,9 +339,10 @@ function frame() {
   baubles.forEach(b => { const u = b.userData; b.position.y = u.base.y + Math.sin(t * u.sp + u.ph) * 0.18; b.rotation.y = t * u.sp * 0.6 + u.ph; b.rotation.z = Math.sin(t * u.sp + u.ph) * 0.12; });
 
   const o = state.open;
-  giftLid.rotation.x = -o * 1.95;
+  // крышка подпрыгивает вверх и чуть наклоняется, а не улетает за коробку
+  giftLid.position.y = giftLid.userData.y + o * 0.75;
+  giftLid.rotation.x = -o * 0.38; giftLid.rotation.z = o * 0.12;
   giftLight.intensity = o * 9; giftGlow.material.opacity = o * 0.9;
-  gift.rotation.y = -0.35 + o * 0.35;
 
   snow.material.uniforms.t.value = reduce ? 0 : t;
   sky.material.opacity = 0.75 + Math.sin(t * 0.8) * 0.15;
@@ -357,19 +367,26 @@ async function start() {
   if (renderer) {
     renderer.compile(scene, camera);
     let run = true;
-    document.addEventListener('visibilitychange', () => { run = !document.hidden; if (run) { clock.update(); last = 0; requestAnimationFrame(loop); } });
+    document.addEventListener('visibilitychange', () => { if (document.documentElement.classList.contains('fallback')) return; run = !document.hidden; if (run) { clock.update(); last = 0; requestAnimationFrame(loop); } });
     // на 120-герцовых экранах рисуем не чаще 60 раз в секунду; качество само подстраивается под скорость
-    let last = 0, acc = 0, n = 0;
+    let last = 0, bad = 0, slow = 0, steps = 0; const gaps = [];
+    const target = lite ? (low ? 33.3 : 16.7) : 16.7;
     const loop = now => {
       if (!run) return;
       requestAnimationFrame(loop);
-      if (lite && now - last < 15) return;
-      if (last) { acc += now - last; n++; }
+      if (lite && now - last < frameMs) return;
+      if (last) gaps.push(now - last);
       last = now; frame();
-      if (n === 40) {
-        const avg = acc / n; acc = n = 0;
-        const next = avg > 21 ? Math.max(0.7, dpr - 0.15) : avg < 17.5 ? Math.min(dprMax, dpr + 0.1) : dpr;
-        if (Math.abs(next - dpr) > 0.01) { dpr = next; renderer.setPixelRatio(dpr); renderer.setSize(innerWidth, innerHeight, false); }
+      // качество только понижаем и не чаще двух раз: частые переключения давали мигание.
+      // Берём медиану, чтобы паузы самого браузера при прокрутке не сбивали замер.
+      if (gaps.length === 60) {
+        const med = gaps.sort((a, b) => a - b)[30]; gaps.length = 0;
+        bad = med > target * 1.45 ? bad + 1 : 0;
+        slow = med > target * 3.2 ? slow + 1 : 0;
+        if (bad >= 2 && steps < 2 && dpr > 0.8) { bad = 0; steps++; dpr = Math.max(0.8, dpr - 0.2); resize(true); }
+        else if (slow >= 2) { // совсем слабый телефон: выключаем 3D, остаётся красивый статичный фон
+          run = false; document.documentElement.classList.add('fallback');
+        }
       }
     };
     requestAnimationFrame(loop);
@@ -410,7 +427,7 @@ function setupScroll() {
   ST.addEventListener('refresh', measure);
   ST.refresh();
   measure();
-  addEventListener('resize', resize);
+  addEventListener('resize', () => resize());
 }
 
 // указатель: камера и звезда следуют за ним; тап по звезде раскручивает её
