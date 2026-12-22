@@ -48,7 +48,7 @@ a{color:inherit}
 .lite .track::-webkit-scrollbar{display:none}
 .lite .card{flex:none;scroll-snap-align:start;min-height:min(58svh,460px);background:linear-gradient(160deg,rgba(20,72,52,.9),rgba(6,35,26,.94))}
 .lite .card.secret{background:linear-gradient(160deg,#b4141b,#5e0a0e)}
-.lite .what-in h2::after{content:"листай вбок →";display:block;margin-top:10px;font:500 14px var(--h);letter-spacing:0;color:var(--mute)}
+.lite .what-in h2::after{content:"листай вбок →";display:block;margin-top:12px;font:500 14px var(--h);letter-spacing:0;color:var(--mute)}
 .fallback body{background:radial-gradient(60% 50% at 50% 30%,#164c37,var(--bg))}
 
 /* загрузка */
@@ -89,7 +89,7 @@ h1 .ch{display:inline-block}
 .sub{display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:18px;padding-top:18px;border-top:1px solid rgba(244,239,228,.22)}
 .sub .it{font-size:clamp(30px,3.6vw,52px);line-height:1;color:var(--gold2)}
 .facts{display:flex;gap:clamp(18px,4vw,56px);flex-wrap:wrap;margin:0;padding:0;list-style:none}
-.facts li{display:grid;line-height:1.15}
+.facts li{display:grid;gap:4px;line-height:1.2}
 .facts b{font:700 clamp(19px,1.9vw,26px) var(--h)}
 .facts span{font-size:14px;color:var(--mute)}
 .cue{position:absolute;right:var(--gut);top:46%;writing-mode:vertical-rl;font:500 13px var(--h);color:var(--mute);letter-spacing:.02em;display:flex;align-items:center;gap:12px}
@@ -100,7 +100,7 @@ h1 .ch{display:inline-block}
 #story{min-height:100svh;display:grid;align-content:center;gap:clamp(28px,4vw,52px);padding-block:12vh}
 #story blockquote{margin:0;max-width:20em;font-family:var(--c);font-style:italic;font-weight:500;font-size:clamp(32px,4.9vw,74px);line-height:1.04;color:var(--snow)}
 #story blockquote .w{opacity:.16;transition:none}
-#story cite{display:block;margin-top:22px;font:500 15px var(--h);font-style:normal;color:var(--gold)}
+#story cite{display:block;margin-top:20px;font:500 15px var(--h);font-style:normal;color:var(--gold)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,4vw,64px);max-width:1100px;margin-left:auto}
 .two p{margin:0;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:#dfe7e1}
 .two p:first-child{font:500 clamp(20px,1.9vw,26px)/1.3 var(--h);color:var(--snow)}
@@ -108,45 +108,45 @@ h1 .ch{display:inline-block}
 /* что будет: лента */
 #what{padding:0;overflow:hidden}
 .what-in{min-height:100svh;display:grid;grid-template-rows:auto 1fr;align-content:center;padding:110px 0 7vh}
-.what-in h2,.big h2{margin:0 0 4vh;padding:0 var(--gut);font:700 clamp(40px,7vw,104px)/.95 var(--h);letter-spacing:-.04em}
+.what-in h2{margin:0 0 clamp(22px,3.5vh,36px);padding:0 var(--gut);font:700 clamp(40px,7vw,96px)/.95 var(--h);letter-spacing:-.045em}
 .track{display:flex;gap:clamp(14px,2vw,28px);padding:0 var(--gut);width:max-content}
 .card{position:relative;width:min(78vw,430px);min-height:min(62svh,500px);padding:clamp(22px,2.6vw,34px);border-radius:28px;display:grid;align-content:space-between;gap:28px;
   background:linear-gradient(160deg,rgba(20,72,52,.78),rgba(6,35,26,.86));box-shadow:inset 0 0 0 1px rgba(226,184,92,.28),0 30px 60px -30px rgba(0,0,0,.6);overflow:hidden}
-.card h3{margin:0;font:700 clamp(34px,4vw,54px)/1 var(--h);letter-spacing:-.03em}
-.card p{margin:0;font-size:18px;line-height:1.45;color:#dfe7e1;max-width:17em}
+.card h3{margin:0 0 14px;font:700 clamp(30px,3.2vw,44px)/1.05 var(--h);letter-spacing:-.03em}
+.card p{margin:0;font-size:17px;line-height:1.5;color:#dfe7e1;max-width:19em}
 .card .ico{width:92px;height:92px}
 .card.secret{background:linear-gradient(160deg,#b4141b,#5e0a0e);box-shadow:inset 0 0 0 1px rgba(246,220,154,.4)}
 .card.secret .q{position:absolute;right:-.06em;top:-.22em;font:600 clamp(220px,26vw,330px)/1 var(--c);font-style:italic;color:rgba(246,220,154,.22);pointer-events:none}
-.card.secret small{font:700 15px var(--h);color:var(--gold2)}
+.card.secret small{font:700 14px/1.2 var(--h);color:var(--gold2)}
 
 /* отсчёт */
 #count{min-height:100svh;display:grid;align-content:center;justify-items:center;text-align:center;gap:3vh;padding-block:14vh}
 #count .it{font-size:clamp(30px,4vw,56px);color:var(--gold2);line-height:1}
 .clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2.4vw,36px);width:min(100%,1100px)}
-.clock div{display:grid;gap:6px}
+.clock div{display:grid;gap:10px}
 .clock b{font:700 clamp(54px,11vw,170px)/.9 var(--h);letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:var(--snow)}
-.clock span{font:500 clamp(13px,1.3vw,17px) var(--h);color:var(--mute)}
-#count p{margin:0;max-width:30em;color:var(--mute)}
+.clock span{font:500 clamp(13px,1.2vw,16px)/1.2 var(--h);color:var(--mute)}
+#count p{margin:1vh 0 0;max-width:30em;font-size:17px;line-height:1.5;color:#dfe7e1}
 
 /* где */
 #where{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:end;gap:clamp(20px,5vw,80px);padding-block:16vh 12vh}
 .date{font:700 clamp(120px,24vw,400px)/.78 var(--h);letter-spacing:-.07em;color:var(--gold)}
-.date small{display:block;margin-top:.25em;font:600 clamp(30px,3.6vw,54px)/1 var(--c);font-style:italic;letter-spacing:0;color:var(--snow)}
-.addr h2{margin:0 0 14px;font:700 clamp(30px,3.6vw,52px)/1 var(--h);letter-spacing:-.03em}
-.addr p{margin:0 0 26px;color:#dfe7e1;max-width:24em}
+.date small{display:block;margin-top:.35em;font:600 clamp(30px,3.6vw,54px)/1 var(--c);font-style:italic;letter-spacing:0;color:var(--snow)}
+.addr h2{margin:0 0 16px;font:700 clamp(30px,3.6vw,52px)/1.05 var(--h);letter-spacing:-.03em}
+.addr p{margin:0 0 28px;font-size:17px;line-height:1.5;color:#dfe7e1;max-width:24em}
 .row{display:flex;gap:12px;flex-wrap:wrap}
 
 /* подарок */
 #gift{height:220svh;padding:0}
 .gift-in{position:sticky;top:0;height:100svh;display:grid;align-content:end;justify-items:center;text-align:center;padding:0 var(--gut) max(7vh,env(safe-area-inset-bottom,0px))}
-.gift-in h2{margin:0;font:700 clamp(44px,6.2vw,96px)/.9 var(--h);letter-spacing:-.045em}
-.gift-in p{margin:16px 0 24px;max-width:28em;color:#dfe7e1}
+.gift-in h2{margin:0;font:700 clamp(40px,6.2vw,96px)/.95 var(--h);letter-spacing:-.045em}
+.gift-in p{margin:18px 0 28px;max-width:28em;font-size:17px;line-height:1.5;color:#dfe7e1}
 .gift-in::before{content:"";position:absolute;inset:auto 0 0;height:58%;background:linear-gradient(transparent,rgba(3,18,12,.88) 62%);pointer-events:none}
 .gift-cta{position:relative;display:grid;justify-items:center}
 
 footer{position:relative;z-index:3;padding:36px var(--gut) max(30px,env(safe-area-inset-bottom,0px));background:rgba(3,18,12,.92);
   display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;font-size:14px;color:var(--mute)}
-footer p{margin:0;max-width:44em}
+footer p{margin:0;max-width:44em;line-height:1.55}
 footer a{color:var(--snow)}
 
 
@@ -155,10 +155,10 @@ footer a{color:var(--snow)}
 #friend{background:rgba(3,18,12,.9)}
 .reg-in,.fr-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,80px);align-items:start}
 .fr-in{align-items:center}
-#reg h2,#friend h2{margin:0 0 18px;font:700 clamp(44px,7vw,104px)/.92 var(--h);letter-spacing:-.045em}
+#reg h2,#friend h2{margin:0 0 clamp(18px,2.2vw,26px);font:700 clamp(40px,7vw,96px)/.95 var(--h);letter-spacing:-.045em}
 #reg h2 .it,#friend h2 .it{font-size:1.05em;letter-spacing:0;color:var(--gold2)}
-.reg-intro p{margin:0 0 14px;max-width:26em;color:#dfe7e1;font-size:clamp(17px,1.5vw,20px)}
-.reg-intro .small{font-size:15px;color:var(--mute)}
+.reg-intro p{margin:0 0 12px;max-width:26em;color:#dfe7e1;font-size:clamp(17px,1.5vw,20px);line-height:1.5}
+.reg-intro .small{font-size:15px;line-height:1.45;color:var(--mute)}
 .reg-box{background:rgba(6,35,26,.88);border-radius:28px;padding:clamp(20px,3vw,36px);box-shadow:inset 0 0 0 1px rgba(226,184,92,.28),0 40px 80px -40px rgba(0,0,0,.7)}
 #f{display:grid;gap:16px}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -195,12 +195,15 @@ button.btn{border:0;cursor:pointer}
 .tb{display:flex;flex-wrap:wrap;gap:6px 24px;border-top:1.5px dashed rgba(28,20,5,.4);margin-top:24px;padding-top:16px;font:500 15px var(--h)}
 .after{display:none;margin-top:22px}.after.on{display:block}
 .after p{margin:0 0 16px;color:#dfe7e1}
-#friend p{margin:0 0 26px;max-width:30em;color:#dfe7e1}
+#friend p{margin:0 0 28px;max-width:30em;font-size:17px;line-height:1.5;color:#dfe7e1}
 #friend .row{margin-top:16px}
 .qr{justify-self:end;width:min(260px,70vw);padding:14px;background:#fff;border-radius:22px}
 .qr svg{display:block;width:100%;height:auto}
 .toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;visibility:hidden;z-index:40;max-width:calc(100% - 32px);padding:14px 20px;border-radius:16px;background:var(--snow);color:#06231a;font:500 15px var(--h);transition:transform .35s,opacity .35s,visibility .35s;pointer-events:none}
 .toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+/* читаемость текста поверх 3D: мягкая тень и затемнение под текстом */
+#story,#count,#where{text-shadow:0 2px 20px rgba(2,14,9,.55)}
+#story::before,#count::before,#where::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 50% 55%,rgba(3,18,12,.55),transparent 75%)}
 @media (max-width:760px){
   .reg-in,.fr-in{grid-template-columns:minmax(0,1fr)}
   .pair{grid-template-columns:minmax(0,1fr)}
@@ -378,14 +381,14 @@ button.btn{border:0;cursor:pointer}
 
 <footer>
   <p>Go Teens · подростковое служение церкви «Дом молитв для всех народов». Организатор: <a href="https://2gis.kz/astana/search/%D0%91%D1%80%D1%83%D1%81%D0%B8%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2016" target="_blank" rel="noopener">Церковь евангельских христиан баптистов, Астана, Брусиловского 16</a> · <a href="https://www.instagram.com/goteenskz" target="_blank" rel="noopener">Instagram @goteenskz</a></p>
-  <p><a href="privacy.html">Политика конфиденциальности</a> · 3D: Blender и Three.js · Шрифт e-Ukraine: Fedoriv, CC BY 4.0 · версия 5</p>
+  <p><a href="privacy.html">Политика конфиденциальности</a> · 3D: Blender и Three.js · Шрифт e-Ukraine: Fedoriv, CC BY 4.0 · версия 6</p>
 </footer>
 
 <script src="vendor/imask.min.js"></script>
-<script src="form.js?v=5"></script>
+<script src="form.js?v=6"></script>
 <script src="lib/gsap.min.js"></script>
 <script src="lib/ScrollTrigger.min.js"></script>
 <script type="importmap">{"imports":{"three":"./lib/three.min.js"}}</script>
-<script type="module" src="app.js?v=5"></script>
+<script type="module" src="app.js?v=6"></script>
 </body>
 </html>
