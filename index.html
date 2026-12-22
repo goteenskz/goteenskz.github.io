@@ -11,6 +11,12 @@
 <meta property="og:title" content="Xmas Party · Go Teens · 9.01 в 17:00">
 <meta property="og:description" content="Рождественская вечеринка для подростков. Астана, Брусиловского 16. Регистрируйся и зови друзей.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://goteenskz.github.io/">
+<meta property="og:site_name" content="Go Teens">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Xmas Party Go Teens: золотая звезда над ночным лесом, 9 января, 17:00, Брусиловского 16">
 <meta property="og:image" content="https://goteenskz.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#06231a">
@@ -49,7 +55,7 @@ a{color:inherit}
 .lite .what-in{min-height:0;padding:16vh 0 10vh}
 .lite .track{width:auto;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:var(--gut);padding-bottom:12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .lite .track::-webkit-scrollbar{display:none}
-.lite .card{flex:none;scroll-snap-align:start;min-height:min(58svh,460px);background:linear-gradient(160deg,rgba(20,72,52,.9),rgba(6,35,26,.94))}
+.lite .card{flex:none;scroll-snap-align:start;min-height:min(46svh,380px);background:linear-gradient(160deg,rgba(20,72,52,.9),rgba(6,35,26,.94))}
 .lite .card.secret{background:linear-gradient(160deg,#b4141b,#5e0a0e)}
 .lite .what-in h2::after{content:"листай вбок →";display:block;margin-top:12px;font:500 14px var(--h);letter-spacing:0;color:var(--mute)}
 .fallback body{background:radial-gradient(60% 50% at 50% 30%,#164c37,var(--bg))}
@@ -68,7 +74,7 @@ a{color:inherit}
 header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;
   padding:max(14px,env(safe-area-inset-top,0px)) var(--gut) 14px}
 header::before{content:"";position:absolute;inset:0 0 -24px;z-index:-1;background:linear-gradient(rgba(6,35,26,.92),rgba(6,35,26,.6) 60%,transparent);pointer-events:none}
-.logo{display:flex;align-items:center;gap:10px;font:700 17px var(--h);text-decoration:none;letter-spacing:-.01em}
+.logo{display:flex;align-items:center;gap:10px;min-height:44px;font:700 17px var(--h);text-decoration:none;letter-spacing:-.01em}
 .logo svg{width:22px;height:22px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;font:700 16px var(--h);
   text-decoration:none;background:var(--gold);color:#1c1405;transition:background .25s,transform .25s}
@@ -127,7 +133,7 @@ h1 .ch{display:inline-block}
 .clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2.4vw,36px);width:min(100%,1100px)}
 .clock div{display:grid;gap:10px}
 .clock b{font:700 clamp(38px,12vw,170px)/.9 var(--h);letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:var(--snow)}
-.clock span{font:500 clamp(13px,1.2vw,16px)/1.2 var(--h);color:var(--mute)}
+.clock span{font:500 clamp(14px,1.2vw,16px)/1.2 var(--h);color:var(--mute)}
 #count p{margin:1vh 0 0;max-width:30em;font-size:17px;line-height:1.5;color:#dfe7e1}
 
 /* где */
@@ -142,6 +148,7 @@ h1 .ch{display:inline-block}
 #gift{height:220svh;padding:0}
 .gift-in{position:sticky;top:0;height:100svh;display:grid;align-content:end;justify-items:center;text-align:center;padding:0 var(--rr) max(7vh,env(safe-area-inset-bottom,0px)) var(--gut)}
 .gift-in h2{margin:0;font:700 clamp(40px,6.2vw,96px)/.95 var(--h);letter-spacing:-.045em}
+.gift-in h2{margin-bottom:26px}
 .gift-in p{margin:18px 0 28px;max-width:28em;font-size:17px;line-height:1.5;color:#dfe7e1}
 .gift-in::before{content:"";position:absolute;inset:auto 0 0;height:58%;background:linear-gradient(transparent,rgba(3,18,12,.88) 62%);pointer-events:none}
 .gift-cta{position:relative;display:grid;justify-items:center}
@@ -149,7 +156,8 @@ h1 .ch{display:inline-block}
 footer{position:relative;z-index:3;padding:36px var(--gut) max(30px,env(safe-area-inset-bottom,0px));background:rgba(3,18,12,.92);
   display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;font-size:14px;color:var(--mute)}
 footer p{margin:0;max-width:44em;line-height:1.55}
-footer a{color:var(--snow)}
+footer a{color:var(--snow);display:inline-block;padding:12px 0;margin:-12px 0}
+footer p{padding-block:4px}
 
 
 /* регистрация */
@@ -172,16 +180,19 @@ footer a{color:var(--snow)}
 #f input:focus,#f select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(226,184,92,.22)}
 #f [aria-invalid=true]{border-color:#ff5a5f!important;box-shadow:0 0 0 3px rgba(227,36,43,.25)!important}
 .req{color:#ff5a5f;font-style:normal}
-.cb{display:flex!important;grid-template-columns:none;gap:12px;align-items:flex-start;font:400 15px/1.45 var(--t)!important;color:#dfe7e1!important;cursor:pointer}
+.cb{display:flex!important;grid-template-columns:none;gap:12px;align-items:flex-start;min-height:44px;padding-top:10px;font:400 15px/1.45 var(--t)!important;color:#dfe7e1!important;cursor:pointer}
 .cb input{flex:none;width:24px;height:24px;margin:0;border-radius:7px;border:1.5px solid var(--gold);background:transparent;-webkit-appearance:none;appearance:none;display:grid;place-items:center;cursor:pointer}
 .cb input:checked{background:var(--gold)}
 .cb input:checked::after{content:"";width:6px;height:11px;border:solid #1c1405;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
 .cb input:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
-.lk{all:unset;cursor:pointer;color:var(--gold2);text-decoration:underline;text-underline-offset:3px;font:inherit}
+.nw{white-space:nowrap}
+.lk{all:unset;cursor:pointer;padding:10px 0;margin:-10px 0;color:var(--gold2);text-decoration:underline;text-underline-offset:3px;font:inherit}
 .lk:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 .terms{font-size:14px;line-height:1.5;color:var(--mute);border-left:2px solid var(--gold);padding:2px 0 2px 14px;margin:-4px 0 0 36px}
 .terms p{margin:0 0 8px}.terms a{color:var(--gold2)}
-.fnote{margin:0;font-size:13px;color:var(--mute)}
+.fnote{margin:0;font-size:14px;color:var(--mute)}
+.fe{display:block;margin-top:2px;font:500 14px/1.35 var(--t);color:#ff8a8d}
+.cb+.fe{margin:-8px 0 0 36px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .btn.big{min-height:56px;padding:0 28px;font-size:18px;justify-self:start}
 .btn:disabled{opacity:.6}
@@ -193,7 +204,7 @@ button.btn{border:0;cursor:pointer}
 .ticket svg{position:absolute;right:22px;top:22px;width:46px;height:46px}
 .ticket .tl{font:500 15px var(--h);opacity:.75}
 .ticket .tn{font:700 clamp(38px,6vw,62px)/1 var(--h);letter-spacing:-.04em;margin:12px 0 6px;overflow-wrap:anywhere}
-.ticket .it{font-size:26px;color:#7a1015}
+.ticket .it{display:block;font-size:26px;line-height:1.1;color:#7a1015}
 .tb{display:flex;flex-wrap:wrap;gap:6px 24px;border-top:1.5px dashed rgba(28,20,5,.4);margin-top:24px;padding-top:16px;font:500 15px var(--h)}
 .after{display:none;margin-top:22px}.after.on{display:block}
 .after p{margin:0 0 16px;color:#dfe7e1}
@@ -224,7 +235,6 @@ button.btn{border:0;cursor:pointer}
   .cue{display:none}
   .two{grid-template-columns:minmax(0,1fr)}
   #where{grid-template-columns:minmax(0,1fr);align-content:end}
-  .clock span{font-size:12px}
   header .btn{min-height:44px;padding:0 18px;font-size:15px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -316,7 +326,6 @@ button.btn{border:0;cursor:pointer}
     <div class="gift-in">
       <div class="gift-cta">
         <h2>Твоё место уже ждёт</h2>
-        <p>Оставь имя, фамилию и телефон, чтобы мы знали, сколько нас будет, и получи свой билет.</p>
         <a class="btn red" id="go" href="#reg">Зарегистрироваться <i>↓</i></a>
       </div>
     </div>
@@ -341,7 +350,7 @@ button.btn{border:0;cursor:pointer}
           </div>
           <label for="fi"><span>Instagram, если есть</span><input id="fi" name="instagram" maxlength="40" autocomplete="off" placeholder="@nick, необязательно"></label>
           <label for="ff"><span>С кем придёшь, если не один</span><input id="ff" name="friend" maxlength="80" placeholder="Необязательно"></label>
-          <label class="cb" for="fc"><input type="checkbox" id="fc" name="consent" value="1" required aria-describedby="fm"><span>Я и мой родитель согласны с <button type="button" class="lk" id="fct" aria-expanded="false" aria-controls="fcx">условиями обработки данных</button> <i class="req" aria-hidden="true">*</i></span></label>
+          <label class="cb" for="fc"><input type="checkbox" id="fc" name="consent" value="1" required aria-describedby="fm"><span>Я и мой родитель согласны с <span class="nw"><button type="button" class="lk" id="fct" aria-expanded="false" aria-controls="fcx">условиями обработки данных</button>&nbsp;<i class="req" aria-hidden="true">*</i></span></span></label>
           <div class="terms" id="fcx" hidden>
             <p>Данные из формы собирает Церковь евангельских христиан баптистов (служение Go Teens), БИН 920740001193, Астана, ул. Брусиловского, 16.</p>
             <p>Их видят только организаторы Go Teens: чтобы знать, сколько нас будет, и связаться по этой вечеринке. Мы не используем их для рекламы и никому не передаём.</p>
@@ -390,14 +399,14 @@ button.btn{border:0;cursor:pointer}
 <button class="down" id="down" type="button" aria-label="Листай вниз"><span aria-hidden="true">Листай вниз</span><svg viewBox="0 0 30 46" fill="none" aria-hidden="true"><defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".75"/></linearGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M15 3v38M4 30l11 12 11-12" stroke="#fff" stroke-opacity=".08" stroke-width="13"/><path d="M15 3v38M4 30l11 12 11-12" stroke="#fff" stroke-opacity=".9" stroke-width="6.4"/><path d="M15 3v38M4 30l11 12 11-12" stroke="#8f9a96" stroke-opacity=".85" stroke-width="4"/><path d="M15 3v38M4 30l11 12 11-12" stroke="url(#dg)" stroke-width="4"/></g></svg></button>
 <footer>
   <p>Go Teens · подростковое служение церкви «Дом молитв для всех народов». Организатор: <a href="https://2gis.kz/astana/search/%D0%91%D1%80%D1%83%D1%81%D0%B8%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2016" target="_blank" rel="noopener">Церковь евангельских христиан баптистов, Астана, Брусиловского 16</a> · <a href="https://www.instagram.com/goteenskz" target="_blank" rel="noopener">Instagram @goteenskz</a></p>
-  <p><a href="privacy.html">Политика конфиденциальности</a> · 3D: Blender и Three.js · Шрифт e-Ukraine: Fedoriv, CC BY 4.0 · версия 10</p>
+  <p><a href="privacy.html">Политика конфиденциальности</a> · 3D: Blender и Three.js · Шрифт e-Ukraine: Fedoriv, CC BY 4.0 · версия 11</p>
 </footer>
 
 <script src="vendor/imask.min.js"></script>
-<script src="form.js?v=10"></script>
+<script src="form.js?v=11"></script>
 <script src="lib/gsap.min.js"></script>
 <script src="lib/ScrollTrigger.min.js"></script>
 <script type="importmap">{"imports":{"three":"./lib/three.min.js"}}</script>
-<script type="module" src="app.js?v=10"></script>
+<script type="module" src="app.js?v=11"></script>
 </body>
 </html>

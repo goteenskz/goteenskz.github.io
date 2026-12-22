@@ -8,7 +8,7 @@ const $ = id => document.getElementById(id);
 const store = { get(k) { try { return localStorage.getItem(k) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch (e) {} } };
 
 // если браузер показал старую копию сайта, перезагружаем на свежую
-const BUILD = '1797968928';
+const BUILD = '1797969108';
 try {
   fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(v => {
     v = v.trim(); let k = ''; try { k = sessionStorage.getItem('gt_up') || '' } catch (e) {}
@@ -56,7 +56,14 @@ if (window.IMask) {
   ph.addEventListener('blur', () => { if (pm.unmaskedValue.length <= 2) { pm.updateOptions({ lazy: true }); pm.value = '' } });
 }
 const phoneOk = () => pm ? pm.masked.isComplete : ph.value.replace(/\D/g, '').length >= 11;
-['fn', 'fl', 'fa', 'fp'].forEach(id => $(id).addEventListener(id === 'fa' ? 'change' : 'input', () => $(id).removeAttribute('aria-invalid')));
+// подсказка об ошибке прямо под полем
+const feClear = id => { $(id).removeAttribute('aria-invalid'); const e = $('fe-' + id); if (e) e.remove() };
+const feShow = (id, text) => {
+  const el = $(id); el.setAttribute('aria-invalid', 'true');
+  let e = $('fe-' + id); if (!e) { e = document.createElement('small'); e.className = 'fe'; e.id = 'fe-' + id; (id === 'fc' ? el.closest('label') : el).after(e) }
+  e.textContent = text.charAt(0).toUpperCase() + text.slice(1);
+};
+['fn', 'fl', 'fa', 'fp'].forEach(id => $(id).addEventListener(id === 'fa' ? 'change' : 'input', () => feClear(id)));
 
 // билет
 const showTicket = name => { $('f').style.display = 'none'; $('tkn').textContent = name; $('tk').classList.add('on'); $('after').classList.add('on') };
@@ -70,7 +77,7 @@ const chk = (v, w, acc) => !v ? 'впиши ' + acc : /\s/.test(v) ? w + ' од�
 
 // раскрывающиеся условия согласия
 $('fct').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); const x = $('fcx'), op = x.hidden; x.hidden = !op; $('fct').setAttribute('aria-expanded', String(op)) });
-$('fc').addEventListener('change', () => $('fc').removeAttribute('aria-invalid'));
+$('fc').addEventListener('change', () => feClear('fc'));
 
 // отправка
 $('f').addEventListener('submit', async e => {
@@ -81,7 +88,7 @@ $('f').addEventListener('submit', async e => {
     const bad = []; const e1 = chk(name, 'имя', 'имя'), e2 = chk(surname, 'фамилия', 'фамилию');
     if (e1) bad.push(['fn', e1]); if (e2) bad.push(['fl', e2]); if (!age) bad.push(['fa', 'выбери возраст']);
     if (!phoneOk()) bad.push(['fp', 'впиши телефон полностью']); if (!$('fc').checked) bad.push(['fc', 'отметь согласие на обработку данных']);
-    if (bad.length) { bad.forEach(b => $(b[0]).setAttribute('aria-invalid', 'true')); m.className = 'msg err'; m.textContent = 'Проверь, пожалуйста: ' + bad.map(b => b[1]).join('; '); $(bad[0][0]).focus(); return }
+    if (bad.length) { bad.forEach(b => feShow(b[0], b[1])); m.className = 'msg err'; m.textContent = 'Проверь, пожалуйста: ' + bad.map(b => b[1]).join('; '); $(bad[0][0]).focus(); return }
     m.className = 'msg';
     if ($('fw').value) { showTicket(name); return } // ловушка для ботов
     $('fs').disabled = true; m.textContent = 'Отправляем…';

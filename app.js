@@ -406,8 +406,6 @@ function setupScroll() {
     gsap.from('.clock div', { y: 80, opacity: 0, stagger: 0.08, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '#count', start: 'top 65%' } });
     gsap.from('.date', { xPercent: -12, opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: '#where', start: 'top 70%' } });
     gsap.from('.addr > *', { y: 40, opacity: 0, stagger: 0.1, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '#where', start: 'top 60%' } });
-    // финал: текст появляется, когда крышка открыта
-    gsap.from('.gift-cta > *', { y: 50, opacity: 0, stagger: 0.12, ease: 'none', scrollTrigger: { trigger: '#gift', start: '40% bottom', end: 'bottom bottom', scrub: true } });
   }
   ST.addEventListener('refresh', measure);
   ST.refresh();
