@@ -13,7 +13,7 @@ const lite = mobile;
 // дешёвые Android: мало памяти или ядер. Для них ещё легче: 30 кадров, меньше объектов, без сглаживания
 const low = lite && /Android/i.test(navigator.userAgent) && ((navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 6);
 if (lite) document.documentElement.classList.add('lite');
-gsap.config({ force3D: true }); ST.config({ ignoreMobileResize: true });
+ST.config({ ignoreMobileResize: true });
 
 // ---------- «Что будет»: карточки ----------
 const ico = {
@@ -65,7 +65,10 @@ q.innerHTML = q.textContent.split(' ').map(w => `<span class="w">${w}</span>`).j
 const canvas = $('#gl');
 let renderer;
 try {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: !low, powerPreference: 'high-performance' });
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: !low, alpha: true, powerPreference: 'high-performance' });
+  // прозрачный холст: если браузер на миг покажет пустой кадр, под ним будет тёмно-зелёный фон, а не чёрный
+  renderer.setClearColor(0x06231a, 1);
+  canvas.addEventListener('webglcontextlost', e => e.preventDefault());
 } catch (e) { document.documentElement.classList.add('fallback'); }
 
 const BG = new THREE.Color('#06231a');
@@ -382,9 +385,9 @@ async function start() {
       if (gaps.length === 60) {
         const med = gaps.sort((a, b) => a - b)[30]; gaps.length = 0;
         bad = med > target * 1.45 ? bad + 1 : 0;
-        slow = med > target * 3.2 ? slow + 1 : 0;
+        slow = low && med > 90 ? slow + 1 : 0; // выключаем 3D только на слабых Android и только если меньше ~11 кадров
         if (bad >= 2 && steps < 2 && dpr > 0.8) { bad = 0; steps++; dpr = Math.max(0.8, dpr - 0.2); resize(true); }
-        else if (slow >= 2) { // совсем слабый телефон: выключаем 3D, остаётся красивый статичный фон
+        else if (slow >= 3) { // совсем слабый телефон: выключаем 3D, остаётся красивый статичный фон
           run = false; document.documentElement.classList.add('fallback');
         }
       }
@@ -403,7 +406,8 @@ function setupScroll() {
   ST.create({ start: 0, end: 'max', onUpdate: s => { state.p = s.progress; } });
   if (!reduce) {
     // заголовок уходит вверх с разной скоростью букв
-    gsap.to('h1 .ch', { yPercent: i => -40 - (i % 4) * 25, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+    if (lite) gsap.to('h1', { yPercent: -30, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+    else gsap.to('h1 .ch', { yPercent: i => -40 - (i % 4) * 25, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
     gsap.to('.sub, .kick', { opacity: 0, y: -40, ease: 'none', scrollTrigger: { trigger: '#hero', start: '35% top', end: '85% top', scrub: true } });
     // цитата проявляется по словам
     gsap.to('#quote .w', { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '#story', start: 'top 70%', end: 'center 45%', scrub: true } });

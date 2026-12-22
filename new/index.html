@@ -60,7 +60,7 @@ header::before{content:"";position:absolute;inset:0 0 -24px;z-index:-1;backgroun
 .logo{display:flex;align-items:center;gap:10px;font:700 17px var(--h);text-decoration:none;letter-spacing:-.01em}
 .logo svg{width:22px;height:22px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;font:700 16px var(--h);
-  text-decoration:none;background:var(--gold);color:#1c1405;transition:background .25s,transform .25s;will-change:transform}
+  text-decoration:none;background:var(--gold);color:#1c1405;transition:background .25s,transform .25s}
 .btn:hover{background:var(--gold2)}
 .btn:focus-visible,a:focus-visible{outline:2px solid var(--gold2);outline-offset:4px}
 .btn i{font-style:normal;transition:transform .25s}.btn:hover i{transform:translateX(4px)}
@@ -77,7 +77,7 @@ section{position:relative;padding-left:var(--gut);padding-right:var(--gut)}
 .kick{align-self:start;max-width:16em;margin:0;font:500 clamp(15px,1.4vw,19px)/1.35 var(--h);color:var(--mute)}
 h1{margin:0;font:700 clamp(78px,19.5vw,330px)/.8 var(--h);letter-spacing:-.055em;text-transform:none;display:flex;flex-wrap:wrap;column-gap:.18em}
 h1 span{display:inline-block;white-space:nowrap}
-h1 .ch{display:inline-block;will-change:transform}
+h1 .ch{display:inline-block}
 .sub{display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:18px;padding-top:18px;border-top:1px solid rgba(244,239,228,.22)}
 .sub .it{font-size:clamp(30px,3.6vw,52px);line-height:1;color:var(--gold2)}
 .facts{display:flex;gap:clamp(18px,4vw,56px);flex-wrap:wrap;margin:0;padding:0;list-style:none}
@@ -101,7 +101,7 @@ h1 .ch{display:inline-block;will-change:transform}
 #what{padding:0;overflow:hidden}
 .what-in{min-height:100svh;display:grid;grid-template-rows:auto 1fr;align-content:center;padding:110px 0 7vh}
 .what-in h2,.big h2{margin:0 0 4vh;padding:0 var(--gut);font:700 clamp(40px,7vw,104px)/.95 var(--h);letter-spacing:-.04em}
-.track{display:flex;gap:clamp(14px,2vw,28px);padding:0 var(--gut);width:max-content;will-change:transform}
+.track{display:flex;gap:clamp(14px,2vw,28px);padding:0 var(--gut);width:max-content}
 .card{position:relative;width:min(78vw,430px);min-height:min(62svh,500px);padding:clamp(22px,2.6vw,34px);border-radius:28px;display:grid;align-content:space-between;gap:28px;
   background:linear-gradient(160deg,rgba(20,72,52,.78),rgba(6,35,26,.86));box-shadow:inset 0 0 0 1px rgba(226,184,92,.28),0 30px 60px -30px rgba(0,0,0,.6);overflow:hidden}
 .card h3{margin:0;font:700 clamp(34px,4vw,54px)/1 var(--h);letter-spacing:-.03em}
@@ -244,12 +244,12 @@ footer a{color:var(--snow)}
 
 <footer>
   <p>Go Teens · подростковое служение церкви «Дом молитв для всех народов», Астана, Брусиловского 16 · <a href="https://www.instagram.com/goteenskz" target="_blank" rel="noopener">Instagram @goteenskz</a></p>
-  <p>Пробник дизайна, регистрация работает на основном сайте. 3D сделано в Blender и Three.js. Шрифт e-Ukraine: Fedoriv, CC BY 4.0</p>
+  <p>Пробник дизайна, регистрация работает на основном сайте. 3D сделано в Blender и Three.js. Шрифт e-Ukraine: Fedoriv, CC BY 4.0 · версия 4</p>
 </footer>
 
 <script src="lib/gsap.min.js"></script>
 <script src="lib/ScrollTrigger.min.js"></script>
 <script type="importmap">{"imports":{"three":"./lib/three.min.js"}}</script>
-<script type="module" src="app.js?v=3"></script>
+<script type="module" src="app.js?v=4"></script>
 </body>
 </html>
