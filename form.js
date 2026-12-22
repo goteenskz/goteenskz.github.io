@@ -8,7 +8,7 @@ const $ = id => document.getElementById(id);
 const store = { get(k) { try { return localStorage.getItem(k) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch (e) {} } };
 
 // если браузер показал старую копию сайта, перезагружаем на свежую
-const BUILD = '1797967730';
+const BUILD = '1797967988';
 try {
   fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(v => {
     v = v.trim(); let k = ''; try { k = sessionStorage.getItem('gt_up') || '' } catch (e) {}
@@ -20,6 +20,16 @@ try {
 } catch (e) {}
 
 window.addEventListener('error', e => { const m = $('fm'); if (m && !m.textContent && /form\.js/.test(e.filename || '')) { m.className = 'msg err'; m.textContent = 'Ошибка на странице: ' + (e.message || 'неизвестная') + '. Открой сайт в Safari или Chrome' } });
+
+// стрелка «листай вниз»: прячется в самом низу и пока человек заполняет форму
+{
+  const d = $('down'); let typing = false;
+  const upd = () => { const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 60; d.classList.toggle('hide', end || typing) };
+  addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+  d.addEventListener('click', () => scrollBy({ top: innerHeight * 0.85, behavior: 'smooth' }));
+  $('f').addEventListener('focusin', () => { typing = true; upd() });
+  $('f').addEventListener('focusout', () => { typing = false; upd() });
+}
 
 // поделиться
 const url = CFG.site;

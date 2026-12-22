@@ -204,6 +204,13 @@ button.btn{border:0;cursor:pointer}
 /* читаемость текста поверх 3D: мягкая тень и затемнение под текстом */
 #story,#count,#where{text-shadow:0 2px 20px rgba(2,14,9,.55)}
 #story::before,#count::before,#where::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 50% 55%,rgba(3,18,12,.55),transparent 75%)}
+/* стрелка «листай вниз»: видна, пока есть куда листать */
+.down{position:fixed;right:var(--gut);bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:30;width:46px;height:46px;border-radius:50%;border:1px solid rgba(226,184,92,.55);background:rgba(6,35,26,.6);color:var(--gold2);display:grid;place-items:center;cursor:pointer;padding:0;transition:opacity .4s,visibility .4s}
+.down svg{width:20px;height:20px;animation:bob 1.8s ease-in-out infinite}
+.down.hide{opacity:0;visibility:hidden}
+.down:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+@keyframes bob{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.down svg{animation:none}}
 @media (max-width:760px){
   .reg-in,.fr-in{grid-template-columns:minmax(0,1fr)}
   .pair{grid-template-columns:minmax(0,1fr)}
@@ -379,16 +386,17 @@ button.btn{border:0;cursor:pointer}
   </section>
 </main>
 
+<button class="down" id="down" type="button" aria-label="Листай вниз"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v13M4 10l6 6 6-6"/></svg></button>
 <footer>
   <p>Go Teens · подростковое служение церкви «Дом молитв для всех народов». Организатор: <a href="https://2gis.kz/astana/search/%D0%91%D1%80%D1%83%D1%81%D0%B8%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2016" target="_blank" rel="noopener">Церковь евангельских христиан баптистов, Астана, Брусиловского 16</a> · <a href="https://www.instagram.com/goteenskz" target="_blank" rel="noopener">Instagram @goteenskz</a></p>
-  <p><a href="privacy.html">Политика конфиденциальности</a> · 3D: Blender и Three.js · Шрифт e-Ukraine: Fedoriv, CC BY 4.0 · версия 6</p>
+  <p><a href="privacy.html">Политика конфиденциальности</a> · 3D: Blender и Three.js · Шрифт e-Ukraine: Fedoriv, CC BY 4.0 · версия 7</p>
 </footer>
 
 <script src="vendor/imask.min.js"></script>
-<script src="form.js?v=6"></script>
+<script src="form.js?v=7"></script>
 <script src="lib/gsap.min.js"></script>
 <script src="lib/ScrollTrigger.min.js"></script>
 <script type="importmap">{"imports":{"three":"./lib/three.min.js"}}</script>
-<script type="module" src="app.js?v=6"></script>
+<script type="module" src="app.js?v=7"></script>
 </body>
 </html>
