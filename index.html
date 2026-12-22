@@ -199,7 +199,7 @@ canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .js .rv.vis{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.hero h1 .ch,.hero .it,.facts,.cta,.cdw{opacity:1;transform:none}.mask>span{transform:none}html{scroll-behavior:auto}}
 a.fq{color:inherit;text-decoration:underline;text-decoration-color:#e3262f;text-decoration-thickness:2px;text-underline-offset:3px}a.fq:hover{color:#fff}.cb{display:flex!important;gap:12px;align-items:flex-start;font-size:15px;line-height:1.45;cursor:pointer;margin:2px 0 0}
-.cb input{appearance:none;-webkit-appearance:none;flex:0 0 22px;width:22px;height:22px;margin:1px 0 0;border:1.5px solid currentColor;border-radius:0;display:grid;place-content:center;cursor:pointer;background:transparent}
+.cb input{appearance:none;-webkit-appearance:none;flex:0 0 22px;width:22px!important;height:22px!important;min-height:0!important;padding:0!important;margin:1px 0 0!important;border:1.5px solid currentColor!important;border-radius:0;display:grid;place-content:center;cursor:pointer;background:transparent}
 .cb input::before{content:"";width:12px;height:12px;background:var(--r);transform:scale(0);transition:transform .15s}
 .cb input:checked{border-color:var(--r)}.cb input:checked::before{transform:scale(1)}
 .cb input:focus-visible{outline:2px solid var(--r);outline-offset:2px}
@@ -207,7 +207,7 @@ a.fq{color:inherit;text-decoration:underline;text-decoration-color:#e3262f;text-
 .fnote{font-size:13px;line-height:1.5;margin-top:-6px!important}.fnote a{color:inherit;text-decoration-color:var(--r);text-underline-offset:3px}
 footer a{color:inherit;text-decoration-color:var(--r);text-underline-offset:3px}footer a:hover{color:#fff}
 .lk{all:unset;cursor:pointer;text-decoration:underline;text-decoration-color:var(--r);text-underline-offset:3px;font:inherit}.lk:hover{color:var(--r)}.lk:focus-visible{outline:2px solid var(--r);outline-offset:2px}
-.lk::after{content:" ▾";font-size:.8em;color:var(--r)}.lk[aria-expanded=true]::after{content:" ▴"}
+.lk::after{content:"";display:inline-block;width:0;height:0;margin:0 0 2px 6px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid var(--r);transition:transform .2s}.lk[aria-expanded=true]::after{transform:rotate(180deg)}
 .terms{font-size:13px;line-height:1.5;color:var(--g);border-left:2px solid var(--r);padding:2px 0 2px 14px;margin:-4px 0 0 34px}.terms p{margin:0 0 8px}.terms p:last-child{margin:0}.terms a{color:inherit;text-decoration-color:var(--r);text-underline-offset:3px}
 </style>
 </head>
@@ -401,7 +401,7 @@ footer a{color:inherit;text-decoration-color:var(--r);text-underline-offset:3px}
 <div class="stick" id="stick" aria-hidden="true"><span>9.01 · 17:00</span><a class="btn" href="#reg" tabindex="-1">Я приду →</a></div>
 
 <script src="vendor/imask.min.js"></script>
-<script src="app.js?v=1797942614"></script>
+<script src="app.js?v=1797942749"></script>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
