@@ -227,30 +227,71 @@ button.btn{border:0;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.down svg{animation:none}}
 /* кнопка записи на первом экране */
 .hero-cta{margin-top:22px;justify-self:start}
-/* кто мы и вопросы */
-#about{padding-block:clamp(70px,12vh,140px);background:linear-gradient(rgba(3,18,12,.2),rgba(3,18,12,.78) 25%,rgba(3,18,12,.78) 80%,rgba(3,18,12,.2))}
-.ab-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,80px);align-items:start}
-#about h2{margin:0 0 clamp(18px,2.2vw,26px);font:700 clamp(40px,7vw,96px)/.95 var(--h);letter-spacing:-.045em}
-#about h2 .it{font-size:1.05em;letter-spacing:0;color:var(--gold2)}
-.ab-who p{margin:0 0 14px;max-width:30em;font-size:17px;line-height:1.5;color:#dfe7e1}
-.ab-who .lead{font:500 clamp(19px,1.8vw,24px)/1.35 var(--h);color:var(--snow)}
-.chips{list-style:none;margin:24px 0 28px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-.chips li{display:grid;gap:3px;padding:12px 16px;border-radius:18px;background:rgba(244,239,228,.06);box-shadow:inset 0 0 0 1px rgba(226,184,92,.3)}
-.chips b{font:700 17px/1.15 var(--h);color:var(--gold2)}
-.chips span{font-size:14px;line-height:1.3;color:var(--mute)}
-.faq{background:rgba(6,35,26,.88);border-radius:28px;padding:clamp(8px,1.5vw,16px) clamp(18px,2.6vw,30px);box-shadow:inset 0 0 0 1px rgba(226,184,92,.28),0 40px 80px -40px rgba(0,0,0,.7)}
-.faq h3{margin:14px 0 6px;font:500 15px var(--h);color:var(--mute)}
-.faq details{border-top:1px solid rgba(244,239,228,.14)}
-.faq details:first-of-type{border-top:0}
-.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:58px;padding:12px 0;cursor:pointer;font:700 clamp(17px,1.5vw,20px)/1.25 var(--h);color:var(--snow)}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;font:400 22px/1 var(--t);color:var(--gold2);background:rgba(226,184,92,.12);transition:transform .3s}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq summary:focus-visible{outline:2px solid var(--gold2);outline-offset:4px;border-radius:6px}
-.faq details p{margin:0 0 16px;font-size:17px;line-height:1.5;color:#dfe7e1;max-width:34em}
-.faq a{color:var(--gold2)}
+/* кто мы: манифест */
+#about{padding-block:clamp(100px,18vh,200px) clamp(50px,9vh,100px);background:linear-gradient(rgba(3,18,12,0),rgba(3,18,12,.8) 22%,rgba(3,18,12,.8))}
+#faq{padding-block:clamp(40px,8vh,90px) clamp(100px,18vh,200px);background:linear-gradient(rgba(3,18,12,.8),rgba(3,18,12,.8) 75%,rgba(3,18,12,0))}
+.ab-top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:16px;border-top:1px solid rgba(244,239,228,.22);font:500 14px/1.2 var(--h);color:var(--mute);letter-spacing:.02em}
+.ab-top b{display:inline-flex;align-items:center;gap:10px;font-weight:500;color:var(--snow)}
+.ab-top svg{width:14px;height:14px;fill:var(--gold)}
+.ab-big{margin:clamp(30px,5vw,70px) 0 clamp(46px,8vw,110px);max-width:15.5em;font:700 clamp(36px,6.2vw,96px)/.98 var(--h);letter-spacing:-.045em;text-wrap:balance}
+.ab-big .it{font-size:1.1em;line-height:.8;color:var(--gold2)}
+.ab-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(30px,6vw,100px);align-items:end}
+.ab-txt p{margin:0 0 22px;max-width:25em;font-size:clamp(17px,1.35vw,19px);line-height:1.55;color:#dfe7e1}
+.lk-ul{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:700 17px/1 var(--h);color:var(--snow);text-decoration:none;background:linear-gradient(var(--gold),var(--gold)) 0 calc(100% - 8px)/100% 1px no-repeat;transition:background-size .5s cubic-bezier(.2,.7,.2,1),color .3s}
+.lk-ul i{font-style:normal;color:var(--gold2);transition:transform .4s}
+.lk-ul:hover{color:var(--gold2);background-size:0 1px;background-position:100% calc(100% - 8px)}
+.lk-ul:hover i{transform:translate(3px,-3px)}
+.ab-facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(244,239,228,.22)}
+.ab-facts li{padding:22px 18px 0 0}
+.ab-facts li+li{padding-left:clamp(16px,2vw,30px);border-left:1px solid rgba(244,239,228,.14)}
+.ab-facts b{display:block;margin-bottom:14px;font:600 clamp(48px,5.6vw,92px)/.9 var(--c);font-style:italic;letter-spacing:-.01em;color:var(--gold2);white-space:nowrap}
+.ab-facts b .tg{font:400 .62em/1 -apple-system,Roboto,"Segoe UI",Arial,sans-serif;font-style:normal;vertical-align:.12em}
+.ab-facts>li>span{display:block;max-width:13em;font-size:15px;line-height:1.4;color:var(--mute)}
+/* вопросы: нумерованный список */
+.fq-in{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.7fr);gap:clamp(30px,6vw,100px);align-items:start}
+.fq-head{position:sticky;top:120px}
+.fq-head h2{margin:0;font:700 clamp(40px,7vw,96px)/.95 var(--h);letter-spacing:-.045em}
+.fq-head h2 .it{font-size:1.05em;color:var(--gold2)}
+.fq-head p{margin:22px 0 0;max-width:15em;font-size:17px;line-height:1.5;color:var(--mute)}
+.fq-head a{color:var(--gold2)}
+.qa{list-style:none;margin:0;padding:0;border-bottom:1px solid rgba(244,239,228,.18)}
+.qa li{position:relative;border-top:1px solid rgba(244,239,228,.18)}
+.qa li::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.qa li.open::before{transform:scaleX(1)}
+.q{appearance:none;-webkit-appearance:none;margin:0;border:0;background:none;font:inherit;color:var(--snow);text-align:left;width:100%;display:grid;grid-template-columns:clamp(40px,5vw,76px) minmax(0,1fr) 44px;align-items:center;gap:12px;padding:clamp(20px,2.3vw,30px) 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.q .n{font:500 14px/1 var(--h);letter-spacing:.06em;color:var(--mute);transition:color .3s}
+.q .qt{font:700 clamp(21px,2.5vw,38px)/1.12 var(--h);letter-spacing:-.03em;transition:transform .6s cubic-bezier(.2,.7,.2,1),color .3s}
+.q .pl{position:relative;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(244,239,228,.3);transition:transform .6s cubic-bezier(.2,.7,.2,1),background .3s,box-shadow .3s}
+.q .pl::before,.q .pl::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;margin:-.75px 0 0 -7px;background:var(--snow);transition:background .3s}
+.q .pl::after{transform:rotate(90deg)}
+.q:focus-visible{outline:2px solid var(--gold2);outline-offset:4px;border-radius:6px}
+.open .q .n,.open .q .qt{color:var(--gold2)}
+.open .q .pl{transform:rotate(135deg);background:var(--gold);box-shadow:none}
+.open .q .pl::before,.open .q .pl::after{background:#1c1405}
+@media (hover:hover){
+  .qa li:hover::before{transform:scaleX(1)}
+  .q:hover .qt{transform:translateX(12px)}
+  .q:hover .n{color:var(--gold2)}
+  .q:hover .pl{box-shadow:inset 0 0 0 1px var(--gold)}
+}
+.a{display:grid;grid-template-rows:1fr}
+.a>div{min-height:0;overflow:hidden}
+.a p{margin:0;padding:0 56px clamp(24px,2.6vw,34px) calc(clamp(40px,5vw,76px) + 12px);max-width:30em;font:500 clamp(22px,2vw,30px)/1.32 var(--c);font-style:italic;color:var(--snow)}
+.a a{color:var(--gold2)}
+.js .a{grid-template-rows:0fr;transition:grid-template-rows .65s cubic-bezier(.2,.7,.2,1)}
+.js .a p{opacity:0;transform:translateY(-10px);transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.js .open .a{grid-template-rows:1fr}
+.js .open .a p{opacity:1;transform:none;transition-delay:.12s}
+@media (prefers-reduced-motion:reduce){.js .a,.js .a p,.q .qt,.q .pl,.qa li::before{transition:none}}
 @media (max-width:760px){
-  .ab-in{grid-template-columns:minmax(0,1fr)}
+  .ab-row,.fq-in{grid-template-columns:minmax(0,1fr)}
+  .fq-head{position:static}
+  .ab-facts{grid-template-columns:minmax(0,1fr)}
+  .ab-facts li,.ab-facts li+li{display:grid;grid-template-columns:136px minmax(0,1fr);align-items:center;gap:16px;padding:16px 0;border-left:0;border-top:1px solid rgba(244,239,228,.14)}
+  .ab-facts li:first-child{border-top:0}
+  .ab-facts b{margin:0;font-size:38px}
+  .q{grid-template-columns:30px minmax(0,1fr) 44px;gap:10px}
+  .a p{padding:0 0 24px 40px}
   .hero-cta{justify-self:stretch;justify-content:center}
   .reg-in,.fr-in{grid-template-columns:minmax(0,1fr)}
   .pair{grid-template-columns:minmax(0,1fr)}
@@ -350,27 +391,35 @@ button.btn{border:0;cursor:pointer}
   </section>
 
   <section id="about">
-    <div class="ab-in">
-      <div class="ab-who">
-        <h2>Кто <span class="it">мы</span></h2>
-        <p class="lead">Go Teens это подростковое служение церкви «Дом молитв для всех народов» в Астане.</p>
-        <p>Мы встречаемся постоянно: общаемся, дружим и вместе узнаём Иисуса. Понравится на Xmas Party, приходи и на обычные встречи.</p>
-        <ul class="chips">
-          <li><b>Бесплатно</b><span>вход свободный</span></li>
-          <li><b>12–17 лет</b><span>для подростков</span></li>
-          <li><b>Хорошее настроение</b><span>больше ничего брать не нужно</span></li>
-        </ul>
-        <a class="btn ghost" href="https://www.instagram.com/goteenskz" target="_blank" rel="noopener">Instagram @goteenskz <i>↗</i></a>
+    <div class="ab-top"><b><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 1l3 12 12 3-12 3-3 12-3-12-12-3 12-3z"/></svg>Кто мы</b><span>Go Teens · Астана</span></div>
+    <p class="ab-big">Go Teens это подростки Астаны, которые <span class="it">дружат</span>, общаются и вместе узнают <span class="it">Иисуса</span>.</p>
+    <div class="ab-row">
+      <div class="ab-txt">
+        <p>Мы подростковое служение церкви «Дом молитв для всех народов» и встречаемся постоянно. Понравится на Xmas Party, приходи и на обычные встречи.</p>
+        <a class="lk-ul" href="https://www.instagram.com/goteenskz" target="_blank" rel="noopener">Instagram @goteenskz <i>↗</i></a>
       </div>
-      <div class="faq">
-        <h3>Вопросы</h3>
-        <details><summary>Сколько стоит?</summary><p>Вход бесплатный.</p></details>
-        <details><summary>Что взять с собой?</summary><p>Ничего не нужно, только хорошее настроение.</p></details>
-        <details><summary>Можно прийти с другом?</summary><p>Да, и даже нужно. Вдвоём веселее.</p></details>
-        <details><summary>Я не хожу в церковь. Мне можно?</summary><p>Конечно. Приходи как есть, мы рады всем подросткам.</p></details>
-        <details><summary>Что надеть?</summary><p>Обычную удобную одежду: уютно и комфортно, как на семейный праздник. Новогодний свитер приветствуется!</p></details>
-        <details><summary>Как с вами связаться?</summary><p>Пиши нам в Instagram <a href="https://www.instagram.com/goteenskz" target="_blank" rel="noopener">@goteenskz</a>.</p></details>
+      <ul class="ab-facts">
+        <li><b>0 <span class="tg">₸</span></b><span>вход бесплатный</span></li>
+        <li><b>12–17</b><span>лет, вечеринка для подростков</span></li>
+        <li><b>Ничего</b><span>брать не нужно, только хорошее настроение</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="fq-in">
+      <div class="fq-head">
+        <h2>Частые <span class="it">вопросы</span></h2>
+        <p>Не нашёл ответ? Пиши нам в Instagram <a href="https://www.instagram.com/goteenskz" target="_blank" rel="noopener">@goteenskz</a>.</p>
       </div>
+      <ol class="qa">
+        <li><button class="q" type="button" id="q1" aria-expanded="false" aria-controls="a1"><span class="n">01</span><span class="qt">Сколько стоит?</span><span class="pl" aria-hidden="true"></span></button><div class="a" id="a1" role="region" aria-labelledby="q1"><div><p>Вход бесплатный.</p></div></div></li>
+        <li><button class="q" type="button" id="q2" aria-expanded="false" aria-controls="a2"><span class="n">02</span><span class="qt">Что взять с собой?</span><span class="pl" aria-hidden="true"></span></button><div class="a" id="a2" role="region" aria-labelledby="q2"><div><p>Ничего не нужно, только хорошее настроение.</p></div></div></li>
+        <li><button class="q" type="button" id="q3" aria-expanded="false" aria-controls="a3"><span class="n">03</span><span class="qt">Можно прийти с другом?</span><span class="pl" aria-hidden="true"></span></button><div class="a" id="a3" role="region" aria-labelledby="q3"><div><p>Да, и даже нужно. Вдвоём веселее.</p></div></div></li>
+        <li><button class="q" type="button" id="q4" aria-expanded="false" aria-controls="a4"><span class="n">04</span><span class="qt">Я не хожу в церковь. Мне можно?</span><span class="pl" aria-hidden="true"></span></button><div class="a" id="a4" role="region" aria-labelledby="q4"><div><p>Конечно. Приходи как есть, мы рады всем подросткам.</p></div></div></li>
+        <li><button class="q" type="button" id="q5" aria-expanded="false" aria-controls="a5"><span class="n">05</span><span class="qt">Что надеть?</span><span class="pl" aria-hidden="true"></span></button><div class="a" id="a5" role="region" aria-labelledby="q5"><div><p>Обычную удобную одежду: уютно и комфортно, как на семейный праздник. Новогодний свитер приветствуется!</p></div></div></li>
+        <li><button class="q" type="button" id="q6" aria-expanded="false" aria-controls="a6"><span class="n">06</span><span class="qt">Как с вами связаться?</span><span class="pl" aria-hidden="true"></span></button><div class="a" id="a6" role="region" aria-labelledby="q6"><div><p>Пиши нам в Instagram <a href="https://www.instagram.com/goteenskz" target="_blank" rel="noopener">@goteenskz</a>.</p></div></div></li>
+      </ol>
     </div>
   </section>
 
@@ -451,14 +500,14 @@ button.btn{border:0;cursor:pointer}
 <button class="down" id="down" type="button" aria-label="Листай вниз"><span aria-hidden="true">Листай вниз</span><svg viewBox="0 0 30 46" fill="none" aria-hidden="true"><defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".75"/></linearGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M15 3v38M4 30l11 12 11-12" stroke="#fff" stroke-opacity=".08" stroke-width="13"/><path d="M15 3v38M4 30l11 12 11-12" stroke="#fff" stroke-opacity=".9" stroke-width="6.4"/><path d="M15 3v38M4 30l11 12 11-12" stroke="#8f9a96" stroke-opacity=".85" stroke-width="4"/><path d="M15 3v38M4 30l11 12 11-12" stroke="url(#dg)" stroke-width="4"/></g></svg></button>
 <footer>
   <p>Go Teens · подростковое служение церкви «Дом молитв для всех народов». Организатор: <a href="https://2gis.kz/astana/search/%D0%91%D1%80%D1%83%D1%81%D0%B8%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2016" target="_blank" rel="noopener">Церковь евангельских христиан баптистов, Астана, Брусиловского 16</a> · <a href="https://www.instagram.com/goteenskz" target="_blank" rel="noopener">Instagram @goteenskz</a></p>
-  <p><a href="privacy.html">Политика конфиденциальности</a> · 3D: Blender и Three.js · Шрифт e-Ukraine: Fedoriv, CC BY 4.0 · версия 12</p>
+  <p><a href="privacy.html">Политика конфиденциальности</a> · 3D: Blender и Three.js · Шрифт e-Ukraine: Fedoriv, CC BY 4.0 · версия 13</p>
 </footer>
 
 <script src="vendor/imask.min.js"></script>
-<script src="form.js?v=12"></script>
+<script src="form.js?v=13"></script>
 <script src="lib/gsap.min.js"></script>
 <script src="lib/ScrollTrigger.min.js"></script>
 <script type="importmap">{"imports":{"three":"./lib/three.min.js"}}</script>
-<script type="module" src="app.js?v=12"></script>
+<script type="module" src="app.js?v=13"></script>
 </body>
 </html>

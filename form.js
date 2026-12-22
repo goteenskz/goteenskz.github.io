@@ -8,7 +8,7 @@ const $ = id => document.getElementById(id);
 const store = { get(k) { try { return localStorage.getItem(k) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch (e) {} } };
 
 // если браузер показал старую копию сайта, перезагружаем на свежую
-const BUILD = '1797969699';
+const BUILD = '1797970241';
 try {
   fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(v => {
     v = v.trim(); let k = ''; try { k = sessionStorage.getItem('gt_up') || '' } catch (e) {}
@@ -109,3 +109,14 @@ $('f').addEventListener('submit', async e => {
   } catch (err) { m.className = 'msg err'; m.textContent = 'Не получилось отправить (' + (err && err.message || err) + '). Открой сайт в Safari или Chrome и попробуй ещё раз'; $('fs').disabled = false }
 });
 }
+
+// вопросы: открыт только один ответ
+(function(){
+  var qs=document.querySelectorAll('.qa .q'), tm;
+  for(var i=0;i<qs.length;i++)qs[i].addEventListener('click',function(){
+    var li=this.parentNode, open=!li.classList.contains('open'), all=document.querySelectorAll('.qa li.open');
+    for(var j=0;j<all.length;j++){all[j].classList.remove('open');all[j].querySelector('.q').setAttribute('aria-expanded','false')}
+    if(open){li.classList.add('open');this.setAttribute('aria-expanded','true')}
+    clearTimeout(tm);tm=setTimeout(function(){if(window.ScrollTrigger)window.ScrollTrigger.refresh()},700);
+  });
+})();

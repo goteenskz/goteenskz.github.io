@@ -406,6 +406,11 @@ function setupScroll() {
     gsap.from('.clock div', { y: 80, opacity: 0, stagger: 0.08, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '#count', start: 'top 65%' } });
     gsap.from('.date', { xPercent: -12, opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: '#where', start: 'top 70%' } });
     gsap.from('.addr > *', { y: 40, opacity: 0, stagger: 0.1, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '#where', start: 'top 60%' } });
+    // «Кто мы» и вопросы: спокойное появление
+    gsap.from('.ab-top', { clipPath: 'inset(0 100% 0 0)', duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: '#about', start: 'top 80%' } });
+    gsap.from('.ab-big', { y: 70, opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: '.ab-big', start: 'top 85%' } });
+    gsap.from('.ab-txt, .ab-facts li', { y: 40, opacity: 0, stagger: 0.1, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.ab-row', start: 'top 88%' } });
+    gsap.from('.qa li', { y: 34, opacity: 0, stagger: 0.07, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: '.qa', start: 'top 85%' } });
   }
   ST.addEventListener('refresh', measure);
   ST.refresh();
