@@ -382,7 +382,7 @@ async function start() {
 function intro() {
   if (reduce) return;
   gsap.from('h1 .ch', { yPercent: 110, rotate: 8, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.045, delay: 0.15 });
-  gsap.from(['.kick', '.sub', 'header'], { y: 24, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.12, delay: 0.55 });
+  gsap.from(['.kick', '.sub', '.hero-cta', 'header'], { y: 24, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.12, delay: 0.55 });
 }
 
 function setupScroll() {
@@ -391,7 +391,7 @@ function setupScroll() {
     // заголовок уходит вверх с разной скоростью букв
     if (lite) gsap.to('h1', { yPercent: -30, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
     else gsap.to('h1 .ch', { yPercent: i => -40 - (i % 4) * 25, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to('.sub, .kick', { opacity: 0, y: -40, ease: 'none', scrollTrigger: { trigger: '#hero', start: '35% top', end: '85% top', scrub: true } });
+    gsap.to('.sub, .kick, .hero-cta', { opacity: 0, y: -40, ease: 'none', scrollTrigger: { trigger: '#hero', start: '35% top', end: '85% top', scrub: true } });
     gsap.from('.two p', { y: 50, opacity: 0, stagger: 0.15, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.two', start: 'top 85%' } });
     // «Что будет»: горизонтальная лента, закреплённая на экране
   }

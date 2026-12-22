@@ -90,7 +90,7 @@ section{position:relative;padding-left:var(--gut);padding-right:var(--rr)}
 .it{font-family:var(--c);font-style:italic;font-weight:600;letter-spacing:0}
 
 /* первый экран */
-#hero{min-height:100svh;display:grid;grid-template-rows:1fr auto auto;padding-top:96px;padding-bottom:max(28px,env(safe-area-inset-bottom,0px))}
+#hero{min-height:100svh;display:grid;grid-template-rows:1fr auto auto auto;padding-top:96px;padding-bottom:max(28px,env(safe-area-inset-bottom,0px))}
 .kick{align-self:start;max-width:16em;margin:0;font:500 clamp(15px,1.4vw,19px)/1.35 var(--h);color:var(--mute)}
 h1{margin:0;font:700 clamp(78px,19.5vw,330px)/.8 var(--h);letter-spacing:-.055em;text-transform:none;display:flex;flex-wrap:wrap;column-gap:.18em}
 h1 span{display:inline-block;white-space:nowrap}
@@ -225,7 +225,33 @@ button.btn{border:0;cursor:pointer}
 .down:focus-visible{outline:2px solid var(--gold2);outline-offset:4px;border-radius:8px}
 @keyframes push{0%,100%{transform:translateY(-3px);opacity:.7}50%{transform:translateY(7px);opacity:1}}
 @media (prefers-reduced-motion:reduce){.down svg{animation:none}}
+/* кнопка записи на первом экране */
+.hero-cta{margin-top:22px;justify-self:start}
+/* кто мы и вопросы */
+#about{padding-block:clamp(70px,12vh,140px);background:linear-gradient(rgba(3,18,12,.2),rgba(3,18,12,.78) 25%,rgba(3,18,12,.78) 80%,rgba(3,18,12,.2))}
+.ab-in{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,80px);align-items:start}
+#about h2{margin:0 0 clamp(18px,2.2vw,26px);font:700 clamp(40px,7vw,96px)/.95 var(--h);letter-spacing:-.045em}
+#about h2 .it{font-size:1.05em;letter-spacing:0;color:var(--gold2)}
+.ab-who p{margin:0 0 14px;max-width:30em;font-size:17px;line-height:1.5;color:#dfe7e1}
+.ab-who .lead{font:500 clamp(19px,1.8vw,24px)/1.35 var(--h);color:var(--snow)}
+.chips{list-style:none;margin:24px 0 28px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{display:grid;gap:3px;padding:12px 16px;border-radius:18px;background:rgba(244,239,228,.06);box-shadow:inset 0 0 0 1px rgba(226,184,92,.3)}
+.chips b{font:700 17px/1.15 var(--h);color:var(--gold2)}
+.chips span{font-size:14px;line-height:1.3;color:var(--mute)}
+.faq{background:rgba(6,35,26,.88);border-radius:28px;padding:clamp(8px,1.5vw,16px) clamp(18px,2.6vw,30px);box-shadow:inset 0 0 0 1px rgba(226,184,92,.28),0 40px 80px -40px rgba(0,0,0,.7)}
+.faq h3{margin:14px 0 6px;font:500 15px var(--h);color:var(--mute)}
+.faq details{border-top:1px solid rgba(244,239,228,.14)}
+.faq details:first-of-type{border-top:0}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:58px;padding:12px 0;cursor:pointer;font:700 clamp(17px,1.5vw,20px)/1.25 var(--h);color:var(--snow)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;font:400 22px/1 var(--t);color:var(--gold2);background:rgba(226,184,92,.12);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq summary:focus-visible{outline:2px solid var(--gold2);outline-offset:4px;border-radius:6px}
+.faq details p{margin:0 0 16px;font-size:17px;line-height:1.5;color:#dfe7e1;max-width:34em}
+.faq a{color:var(--gold2)}
 @media (max-width:760px){
+  .ab-in{grid-template-columns:minmax(0,1fr)}
+  .hero-cta{justify-self:stretch;justify-content:center}
   .reg-in,.fr-in{grid-template-columns:minmax(0,1fr)}
   .pair{grid-template-columns:minmax(0,1fr)}
   .qr{justify-self:start}
@@ -258,7 +284,7 @@ button.btn{border:0;cursor:pointer}
 
 <header>
   <a class="logo" href="#hero"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l2.6 10.4L29 16l-10.4 2.6L16 29l-2.6-10.4L3 16l10.4-2.6z" fill="#e3242b"/></svg>Go Teens</a>
-  <a class="btn" href="#reg">Я приду <i>→</i></a>
+  <a class="btn red" href="#reg">Регистрация <i>→</i></a>
 </header>
 
 <main>
@@ -273,6 +299,7 @@ button.btn{border:0;cursor:pointer}
         <li><b>Брусиловского 16</b><span>Астана</span></li>
       </ul>
     </div>
+    <a class="btn red big hero-cta" href="#reg">Зарегистрироваться <i>→</i></a>
   </section>
 
   <section id="story">
@@ -314,10 +341,35 @@ button.btn{border:0;cursor:pointer}
     <div class="date">9.01<small>суббота, 17:00</small></div>
     <div class="addr">
       <h2>Астана, ул. Брусиловского 16</h2>
-      <p>Церковь «Дом молитв для всех народов». Приходи в обычной удобной одежде, новогодний свитер приветствуется.</p>
+      <p>Церковь «Дом молитв для всех народов». Вход бесплатный.</p>
       <div class="row">
         <a class="btn ghost" href="https://2gis.kz/astana/search/%D0%91%D1%80%D1%83%D1%81%D0%B8%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2016" target="_blank" rel="noopener">2ГИС <i>↗</i></a>
         <a class="btn ghost" href="https://yandex.kz/maps/?text=%D0%90%D1%81%D1%82%D0%B0%D0%BD%D0%B0%2C%20%D0%91%D1%80%D1%83%D1%81%D0%B8%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2016" target="_blank" rel="noopener">Яндекс Карты <i>↗</i></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="ab-in">
+      <div class="ab-who">
+        <h2>Кто <span class="it">мы</span></h2>
+        <p class="lead">Go Teens это подростковое служение церкви «Дом молитв для всех народов» в Астане.</p>
+        <p>Мы встречаемся постоянно: общаемся, дружим и вместе узнаём Иисуса. Понравится на Xmas Party, приходи и на обычные встречи.</p>
+        <ul class="chips">
+          <li><b>Бесплатно</b><span>вход свободный</span></li>
+          <li><b>12–17 лет</b><span>для подростков</span></li>
+          <li><b>Хорошее настроение</b><span>больше ничего брать не нужно</span></li>
+        </ul>
+        <a class="btn ghost" href="https://www.instagram.com/goteenskz" target="_blank" rel="noopener">Instagram @goteenskz <i>↗</i></a>
+      </div>
+      <div class="faq">
+        <h3>Вопросы</h3>
+        <details><summary>Сколько стоит?</summary><p>Вход бесплатный.</p></details>
+        <details><summary>Что взять с собой?</summary><p>Ничего не нужно, только хорошее настроение.</p></details>
+        <details><summary>Можно прийти с другом?</summary><p>Да, и даже нужно. Вдвоём веселее.</p></details>
+        <details><summary>Я не хожу в церковь. Мне можно?</summary><p>Конечно. Приходи как есть, мы рады всем подросткам.</p></details>
+        <details><summary>Что надеть?</summary><p>Обычную удобную одежду: уютно и комфортно, как на семейный праздник. Новогодний свитер приветствуется!</p></details>
+        <details><summary>Как с вами связаться?</summary><p>Пиши нам в Instagram <a href="https://www.instagram.com/goteenskz" target="_blank" rel="noopener">@goteenskz</a>.</p></details>
       </div>
     </div>
   </section>
@@ -399,14 +451,14 @@ button.btn{border:0;cursor:pointer}
 <button class="down" id="down" type="button" aria-label="Листай вниз"><span aria-hidden="true">Листай вниз</span><svg viewBox="0 0 30 46" fill="none" aria-hidden="true"><defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".75"/></linearGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M15 3v38M4 30l11 12 11-12" stroke="#fff" stroke-opacity=".08" stroke-width="13"/><path d="M15 3v38M4 30l11 12 11-12" stroke="#fff" stroke-opacity=".9" stroke-width="6.4"/><path d="M15 3v38M4 30l11 12 11-12" stroke="#8f9a96" stroke-opacity=".85" stroke-width="4"/><path d="M15 3v38M4 30l11 12 11-12" stroke="url(#dg)" stroke-width="4"/></g></svg></button>
 <footer>
   <p>Go Teens · подростковое служение церкви «Дом молитв для всех народов». Организатор: <a href="https://2gis.kz/astana/search/%D0%91%D1%80%D1%83%D1%81%D0%B8%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2016" target="_blank" rel="noopener">Церковь евангельских христиан баптистов, Астана, Брусиловского 16</a> · <a href="https://www.instagram.com/goteenskz" target="_blank" rel="noopener">Instagram @goteenskz</a></p>
-  <p><a href="privacy.html">Политика конфиденциальности</a> · 3D: Blender и Three.js · Шрифт e-Ukraine: Fedoriv, CC BY 4.0 · версия 11</p>
+  <p><a href="privacy.html">Политика конфиденциальности</a> · 3D: Blender и Three.js · Шрифт e-Ukraine: Fedoriv, CC BY 4.0 · версия 12</p>
 </footer>
 
 <script src="vendor/imask.min.js"></script>
-<script src="form.js?v=11"></script>
+<script src="form.js?v=12"></script>
 <script src="lib/gsap.min.js"></script>
 <script src="lib/ScrollTrigger.min.js"></script>
 <script type="importmap">{"imports":{"three":"./lib/three.min.js"}}</script>
-<script type="module" src="app.js?v=11"></script>
+<script type="module" src="app.js?v=12"></script>
 </body>
 </html>
