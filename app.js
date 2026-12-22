@@ -39,8 +39,6 @@ tick(); setInterval(tick, 1000);
 // ---------- разбивка текста для анимаций ----------
 const h1spans = [...document.querySelectorAll('h1 span')];
 h1spans.forEach(s => { s.innerHTML = [...s.textContent].map(c => `<span class="ch">${c}</span>`).join(''); });
-const q = $('#quote');
-q.innerHTML = q.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
 
 // =====================================================================
 // 3D
@@ -394,8 +392,6 @@ function setupScroll() {
     if (lite) gsap.to('h1', { yPercent: -30, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
     else gsap.to('h1 .ch', { yPercent: i => -40 - (i % 4) * 25, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
     gsap.to('.sub, .kick', { opacity: 0, y: -40, ease: 'none', scrollTrigger: { trigger: '#hero', start: '35% top', end: '85% top', scrub: true } });
-    // цитата проявляется по словам
-    gsap.to('#quote .w', { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '#story', start: 'top 70%', end: 'center 45%', scrub: true } });
     gsap.from('.two p', { y: 50, opacity: 0, stagger: 0.15, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.two', start: 'top 85%' } });
     // «Что будет»: горизонтальная лента, закреплённая на экране
   }

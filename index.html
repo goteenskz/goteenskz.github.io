@@ -99,7 +99,6 @@ h1 .ch{display:inline-block}
 /* смысл Рождества */
 #story{min-height:100svh;display:grid;align-content:center;gap:clamp(28px,4vw,52px);padding-block:12vh}
 #story blockquote{margin:0;max-width:20em;font-family:var(--c);font-style:italic;font-weight:500;font-size:clamp(32px,4.9vw,74px);line-height:1.04;color:var(--snow)}
-#story blockquote .w{opacity:.16;transition:none}
 #story cite{display:block;margin-top:20px;font:500 15px var(--h);font-style:normal;color:var(--gold)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,4vw,64px);max-width:1100px;margin-left:auto}
 .two p{margin:0;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:#dfe7e1}
@@ -226,7 +225,6 @@ button.btn{border:0;cursor:pointer}
 }
 @media (prefers-reduced-motion:reduce){
   .cue::after{animation:none}
-  #story blockquote .w{opacity:1}
   .track{width:auto;flex-wrap:wrap}
   .card{width:min(100%,430px)}
 }
@@ -389,14 +387,14 @@ button.btn{border:0;cursor:pointer}
 <button class="down" id="down" type="button" aria-label="Листай вниз"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v13M4 10l6 6 6-6"/></svg></button>
 <footer>
   <p>Go Teens · подростковое служение церкви «Дом молитв для всех народов». Организатор: <a href="https://2gis.kz/astana/search/%D0%91%D1%80%D1%83%D1%81%D0%B8%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2016" target="_blank" rel="noopener">Церковь евангельских христиан баптистов, Астана, Брусиловского 16</a> · <a href="https://www.instagram.com/goteenskz" target="_blank" rel="noopener">Instagram @goteenskz</a></p>
-  <p><a href="privacy.html">Политика конфиденциальности</a> · 3D: Blender и Three.js · Шрифт e-Ukraine: Fedoriv, CC BY 4.0 · версия 7</p>
+  <p><a href="privacy.html">Политика конфиденциальности</a> · 3D: Blender и Three.js · Шрифт e-Ukraine: Fedoriv, CC BY 4.0 · версия 8</p>
 </footer>
 
 <script src="vendor/imask.min.js"></script>
-<script src="form.js?v=7"></script>
+<script src="form.js?v=8"></script>
 <script src="lib/gsap.min.js"></script>
 <script src="lib/ScrollTrigger.min.js"></script>
 <script type="importmap">{"imports":{"three":"./lib/three.min.js"}}</script>
-<script type="module" src="app.js?v=7"></script>
+<script type="module" src="app.js?v=8"></script>
 </body>
 </html>
