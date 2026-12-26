@@ -8,7 +8,7 @@ const $ = id => document.getElementById(id);
 const store = { get(k) { try { return localStorage.getItem(k) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch (e) {} } };
 
 // если браузер показал старую копию сайта, перезагружаем на свежую
-const BUILD = '1797971074';
+const BUILD = '1798321439';
 try {
   fetch('version.txt?' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(v => {
     v = v.trim(); let k = ''; try { k = sessionStorage.getItem('gt_up') || '' } catch (e) {}
@@ -24,7 +24,9 @@ window.addEventListener('error', e => { const m = $('fm'); if (m && !m.textConte
 // стрелка «листай вниз»: прячется в самом низу и пока человек заполняет форму
 {
   const d = $('down'); let typing = false;
-  const upd = () => { const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 60; d.classList.toggle('hide', end || typing) };
+  let raf = 0, hid = null;
+  const calc = () => { raf = 0; const h = scrollY + innerHeight >= document.documentElement.scrollHeight - 60 || typing; if (h !== hid) { hid = h; d.classList.toggle('hide', h) } };
+  const upd = () => { if (!raf) raf = requestAnimationFrame(calc) };
   addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
   d.addEventListener('click', () => scrollBy({ top: innerHeight * 0.85, behavior: 'smooth' }));
   $('f').addEventListener('focusin', () => { typing = true; upd() });

@@ -12,6 +12,8 @@ const $ = s => document.querySelector(s);
 const lite = mobile;
 // дешёвые Android: мало памяти или ядер. Для них ещё легче: 30 кадров, меньше объектов, без сглаживания
 const low = lite && /Android/i.test(navigator.userAgent) && ((navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 6);
+// остальные Android: чуть меньше пикселей, частота сама снижается, если телефон не успевает
+const android = lite && /Android/i.test(navigator.userAgent);
 if (lite) document.documentElement.classList.add('lite');
 ST.config({ ignoreMobileResize: true });
 
@@ -283,8 +285,8 @@ function sample(p, out) {
 }
 const target = { cam: V(0, 0, 0), look: V(0, 0, 0), star: V(0, 0, 0), s: 1, open: 0 };
 
-let dpr = Math.min(devicePixelRatio, low ? 1 : lite ? 1.35 : 2);
-const frameMs = low ? 31 : 15; // 30 или 60 кадров в секунду
+let dpr = Math.min(devicePixelRatio, low ? 1 : android ? 1.15 : lite ? 1.35 : 2);
+let frameMs = low ? 31 : 15; // 30 или 60 кадров в секунду
 // холст по размеру «большого» экрана (100lvh): когда Safari прячет и показывает адресную строку,
 // размер не меняется, буфер не очищается, и чёрной вспышки нет
 let cw = 0, ch = 0;
@@ -356,7 +358,7 @@ async function start() {
     document.addEventListener('visibilitychange', () => { if (document.documentElement.classList.contains('fallback')) return; run = !document.hidden; if (run) { clock.update(); last = 0; requestAnimationFrame(loop); } });
     // на 120-герцовых экранах рисуем не чаще 60 раз в секунду; качество само подстраивается под скорость
     let last = 0, bad = 0, slow = 0, steps = 0; const gaps = [];
-    const target = lite ? (low ? 33.3 : 16.7) : 16.7;
+    let target = lite ? (low ? 33.3 : 16.7) : 16.7;
     const loop = now => {
       if (!run) return;
       requestAnimationFrame(loop);
@@ -370,6 +372,8 @@ async function start() {
         bad = med > target * 1.45 ? bad + 1 : 0;
         slow = low && med > 90 ? slow + 1 : 0; // выключаем 3D только на слабых Android и только если меньше ~11 кадров
         if (bad >= 2 && steps < 2 && dpr > 0.8) { bad = 0; steps++; dpr = Math.max(0.8, dpr - 0.2); resize(true); }
+        // всё ещё не успевает: ровные 30 кадров лучше рваных 40–60, так фон не дёргается
+        else if (bad >= 2 && lite && frameMs < 31) { bad = 0; frameMs = 31; target = 33.3; }
         else if (slow >= 3) { // совсем слабый телефон: выключаем 3D, остаётся красивый статичный фон
           run = false; document.documentElement.classList.add('fallback');
         }
@@ -389,9 +393,9 @@ function setupScroll() {
   ST.create({ start: 0, end: 'max', onUpdate: s => { state.p = s.progress; } });
   if (!reduce) {
     // заголовок уходит вверх с разной скоростью букв
-    if (lite) gsap.to('h1', { yPercent: -30, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
-    else gsap.to('h1 .ch', { yPercent: i => -40 - (i % 4) * 25, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to('.sub, .kick, .hero-cta', { opacity: 0, y: -40, ease: 'none', scrollTrigger: { trigger: '#hero', start: '35% top', end: '85% top', scrub: true } });
+    // на телефоне текст едет вместе со страницей без дополнительных сдвигов: так он не дрожит при прокрутке
+    if (!lite) gsap.to('h1 .ch', { yPercent: i => -40 - (i % 4) * 25, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+    if (!lite) gsap.to('.sub, .kick, .hero-cta', { opacity: 0, y: -40, ease: 'none', scrollTrigger: { trigger: '#hero', start: '35% top', end: '85% top', scrub: true } });
     gsap.from('.two p', { y: 50, opacity: 0, stagger: 0.15, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.two', start: 'top 85%' } });
     // «Что будет»: горизонтальная лента, закреплённая на экране
   }
