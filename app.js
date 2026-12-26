@@ -10,10 +10,35 @@ const mobile = matchMedia('(max-width: 820px), (pointer: coarse)').matches;
 const $ = s => document.querySelector(s);
 // облегчённый режим для телефонов: меньше частиц, проще материалы, без закреплённой ленты
 const lite = mobile;
-// дешёвые Android: мало памяти или ядер. Для них ещё легче: 30 кадров, меньше объектов, без сглаживания
-const low = lite && /Android/i.test(navigator.userAgent) && ((navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 6);
-// остальные Android: чуть меньше пикселей, частота сама снижается, если телефон не успевает
+// Android сильно отличаются по мощности, поэтому для каждого телефона выбираем свой уровень.
+// Главное, по чему судим, это видеочип (его название отдаёт сам браузер), потом память и ядра.
 const android = lite && /Android/i.test(navigator.userAgent);
+const gpu = (() => {
+  if (!android) return '';
+  try {
+    const gl = document.createElement('canvas').getContext('webgl'); if (!gl) return '';
+    const ext = gl.getExtension('WEBGL_debug_renderer_info');
+    const name = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER) || '');
+    const lose = gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext();
+    return name;
+  } catch (e) { return ''; }
+})();
+const tier = (() => {
+  const q = (location.search.match(/[?&]q=(low|mid|high)/) || [])[1]; // ?q=low для проверки вручную
+  if (q) return q;
+  if (!android) return lite ? 'high' : 'desk';
+  const mem = navigator.deviceMemory || 4, cores = navigator.hardwareConcurrency || 8;
+  // слабые: старые и бюджетные видеочипы (Mali-G52, G57, Adreno 610, PowerVR и т. п.)
+  if (mem <= 2 || /Adreno\D*([1-5]\d\d|61[0-3])\b|Mali-(4\d\d|T\d+|G(31|51|52|57))\b|PowerVR|SwiftShader|llvmpipe/i.test(gpu)) return 'low';
+  // мощные: флагманские видеочипы последних лет
+  if (/Adreno\D*(6[4-9]\d|7[3-9]\d|8\d\d)|Mali-G(71[05]|720|9\d\d)|Immortalis|Xclipse/i.test(gpu)) return 'high';
+  // средние: видеочип известен, но не из двух списков
+  if (gpu) return mem >= 4 ? 'mid' : 'low';
+  // видеочип не назвался: судим по памяти и ядрам, как раньше
+  return mem <= 4 || cores <= 6 ? 'low' : 'mid';
+})();
+const low = tier === 'low';
+document.documentElement.dataset.q = tier;
 if (lite) document.documentElement.classList.add('lite');
 ST.config({ ignoreMobileResize: true });
 
@@ -285,7 +310,7 @@ function sample(p, out) {
 }
 const target = { cam: V(0, 0, 0), look: V(0, 0, 0), star: V(0, 0, 0), s: 1, open: 0 };
 
-let dpr = Math.min(devicePixelRatio, low ? 1 : android ? 1.15 : lite ? 1.35 : 2);
+let dpr = Math.min(devicePixelRatio, low ? 1 : tier === 'mid' ? 1.15 : lite ? 1.35 : 2);
 let frameMs = low ? 31 : 15; // 30 или 60 кадров в секунду
 // холст по размеру «большого» экрана (100lvh): когда Safari прячет и показывает адресную строку,
 // размер не меняется, буфер не очищается, и чёрной вспышки нет
